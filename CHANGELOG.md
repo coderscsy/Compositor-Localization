@@ -1,5 +1,31 @@
 # Changelog · 更新日志
 
+## v1.8.2 (Build 84) — Upstream 1.7.2–1.8.1 Sync, MCP Control, Linked Movie Layers & Localization
+
+### English
+- **Upstream Sync (`robbietilton/Compositor` 1.7.2 → 1.8.1)**:
+  - **Local MCP Control & Settings**: Added the unified Settings window (General, Shortcuts, Updates) and bundled `compositor-mcp` helper inside `Compositor.app` with one-click connect/disconnect for ChatGPT and Claude, plus Copy Setup for Claude Code.
+  - **Linked Movie Layers & Frame Capture**: Added linked movie layers with timeline scrubbing, playback, frame grabbing, HDR preview color matching, and relinking (`ProjectStore` v23+ support).
+  - **Curves & Appearance Refinements**: Added color-coded channel curves with background channel previews and RGB **Reset all**, compact GIF timeline playback controls, native centered panel title bars, `CompositorSegmentedPicker`, and Light mode contrast refinements.
+  - **Softer Low-Hardness Brushes**: Integrated upstream's `tipDiameter` / `dabSpacing` airbrush falloff alongside `.abr` sampled tips and brush dynamics.
+- **Localization & Local Build Fixes**:
+  - Integrated the **Interface Language** picker directly into **Settings → General**.
+  - Added 59 new localized strings across all 7 non-English languages (`de`, `es`, `fr`, `ja`, `ko`, `zh-Hans`, `zh-Hant`; 1,902 strings total).
+  - Disabled Hardened Runtime for local ad-hoc builds so Release builds launch directly alongside bundled `Sparkle.framework`.
+
+### 简体中文
+- **同步上游更新（`robbietilton/Compositor` 1.7.2 → 1.8.1）**：
+  - **本地 MCP 控制与全新设置窗口**：新增统一设置窗口（通用、快捷键、更新）并在 `Compositor.app` 内置 `compositor-mcp`，支持一键连接/断开 ChatGPT 与 Claude，以及为 Claude Code 复制配置命令。
+  - **链接视频图层与抽帧**：支持导入链接视频图层、时间轴拖动预览与播放、提取当前帧、HDR 播放色彩还原与重新链接。
+  - **曲线、GIF 时间轴与浅色模式优化**：为曲线各通道着色并在 RGB 视图展示已修改通道及「全部重置」按钮；GIF 时间轴改用紧凑播放控制；优化浅色模式对比度、面板居中标题栏与分段选择器样式。
+  - **低硬度软画笔柔化**：融合上游软画笔边缘过渡与本分支 `.abr` 画笔及笔刷动态功能。
+- **本地化跟进与构建修复**：
+  - 将「界面语言」切换卡片直接整合进 **设置 → 通用** 页面。
+  - 为 `Localizable.xcstrings` 补齐 59 个新增词条的 7 种目标语言翻译（共 1,902 条）。
+  - 为本地 ad-hoc 构建关闭 Hardened Runtime，修复 Release 构建因 `Sparkle.framework` 签名 Team ID 不同而无法直接启动的问题。
+
+---
+
 ## v1.8.1 (Build 81) — Rendering Orientation Fixes
 
 ### English
