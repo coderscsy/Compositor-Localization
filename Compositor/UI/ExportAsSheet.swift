@@ -113,7 +113,7 @@ struct ExportAsSheet: View {
                         isGIFPreviewPlaying.toggle()
                     } label: { Image(systemName: isGIFPreviewPlaying ? "pause.fill" : "play.fill").foregroundStyle(.white) }
                         .disabled(!isReady)
-                        .help(isGIFPreviewPlaying ? "Pause the animation preview." : "Play the animation preview.")
+                        .help(L10n.text(isGIFPreviewPlaying ? "Pause the animation preview." : "Play the animation preview."))
                         .accessibilityLabel(isGIFPreviewPlaying ? "Pause animation preview" : "Play animation preview")
                 }
                 Button("Fit") { zoom = nil }.disabled(zoom == nil)

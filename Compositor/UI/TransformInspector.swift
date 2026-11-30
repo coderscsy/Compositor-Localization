@@ -89,15 +89,16 @@ struct TransformInspector: View {
                 })) {
                     ForEach(LayerSampling.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
                 }.frame(width: 170)
-                ToolHeaderPill(segmentWidth: 34) {
+                ToolHeaderPillContainer(segmentWidth: 34) {
                     Button { change { $0.flipX.toggle() } } label: {
                         Image(systemName: "arrow.left.and.right.righttriangle.left.righttriangle.right")
                     }
-                    .help("Flip Horizontal").accessibilityLabel("Flip Horizontal")
+                    .nativeToolTip(L10n.text("Flip Horizontal")).accessibilityLabel("Flip Horizontal")
+                    ToolHeaderPillDivider()
                     Button { change { $0.flipY.toggle() } } label: {
                         Image(systemName: "arrow.up.and.down.righttriangle.up.righttriangle.down")
                     }
-                    .help("Flip Vertical").accessibilityLabel("Flip Vertical")
+                    .nativeToolTip(L10n.text("Flip Vertical")).accessibilityLabel("Flip Vertical")
                 }
                 Divider().frame(height: 16)
 
@@ -324,6 +325,6 @@ private struct AlignButton: View {
         Button(action: action) {
             Image(systemName: symbol).font(.system(size: 15)).frame(width: 30, height: 28).contentShape(Rectangle())
         }
-        .buttonStyle(.borderless).help(title).accessibilityLabel(title)
+        .buttonStyle(.borderless).nativeToolTip(title).accessibilityLabel(title)
     }
 }

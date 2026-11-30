@@ -1560,7 +1560,52 @@
         }
       }
     },
-    "16-bit": {},
+    "16-bit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 Bit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 bits"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 bits"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16ビット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16비트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 位"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "16 位元"
+          }
+        }
+      }
+    },
     "16-bit layer: keeps 16 bits a channel": {
       "extractionState": "manual",
       "localizations": {
@@ -1746,7 +1791,52 @@
         }
       }
     },
-    "8-bit": {},
+    "8-bit": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 Bit"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 bits"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 bits"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8ビット"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8비트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 位"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 位元"
+          }
+        }
+      }
+    },
     "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.": {
       "extractionState": "manual",
       "localizations": {
@@ -5131,7 +5221,52 @@
         }
       }
     },
-    "Apply a built-in brush preset": {},
+    "Apply a built-in brush preset": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine integrierte Pinselvorgabe anwenden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aplicar un ajuste preestablecido de pincel integrado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Appliquer un préréglage de pinceau intégré"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内蔵ブラシプリセットを適用"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내장 브러시 프리셋 적용"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "应用内置画笔预设"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "套用內建筆刷預設集"
+          }
+        }
+      }
+    },
     "Apply current canvas operation": {
       "extractionState": "manual",
       "localizations": {
@@ -8678,7 +8813,52 @@
         }
       }
     },
-    "Brush blend mode": {},
+    "Brush blend mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pinsel-Mischmodus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de fusión del pincel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode de fusion du pinceau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ブラシの描画モード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "브러시 혼합 모드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "画笔混合模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筆刷混合模式"
+          }
+        }
+      }
+    },
     "Brush presets could not be loaded.": {
       "extractionState": "manual",
       "localizations": {
@@ -15209,7 +15389,52 @@
         }
       }
     },
-    "Continue depositing paint while holding the mouse button down": {},
+    "Continue depositing paint while holding the mouse button down": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbe weiter auftragen, solange die Maustaste gedrückt gehalten wird"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seguir aplicando pintura mientras mantienes pulsado el botón del ratón"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Continuer à déposer de la peinture tant que le bouton de la souris reste enfoncé"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マウスボタンを押している間、描画を続けます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "마우스 버튼을 누르고 있는 동안 계속 페인트를 칠합니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住鼠标按键不放时持续喷涂颜料"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "按住滑鼠按鍵不放時持續噴塗顏料"
+          }
+        }
+      }
+    },
     "Contract": {
       "extractionState": "manual",
       "localizations": {
@@ -16995,7 +17220,52 @@
         }
       }
     },
-    "Create a non-destructive live Gradient Fill layer": {},
+    "Create a non-destructive live Gradient Fill layer": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine nicht-destruktive Live-Verlaufsfüllungsebene erstellen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crear una capa de relleno de degradado en vivo no destructiva"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Créer un calque de remplissage en dégradé dynamique non destructif"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "非破壊のライブグラデーション塗りつぶしレイヤーを作成"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "비파괴 라이브 그라디언트 채우기 레이어 만들기"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "创建非破坏性实时渐变填充图层"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "建立非破壞性即時漸層填色圖層"
+          }
+        }
+      }
+    },
     "Create canvas": {
       "localizations": {
         "de": {
@@ -21481,7 +21751,52 @@
         }
       }
     },
-    "Dodge lightens · Burn darkens · Sponge shifts saturation (Tab)": {},
+    "Dodge lightens · Burn darkens · Sponge shifts saturation (Tab)": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Abwedler hellt auf · Nachbelichter dunkelt ab · Schwamm ändert die Sättigung (Tab)"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sobreexponer aclara · Subexponer oscurece · Esponja ajusta la saturación (Tab)"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Densité − éclaircit · Densité + assombrit · Éponge modifie la saturation (Tab)"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆い焼きで明るく · 焼き込みで暗く · スポンジで彩度を調整（Tab）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닷지 밝게 · 번 어둡게 · 스펀지 채도 조절 (Tab)"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减淡提亮 · 加深压暗 · 海绵调整饱和度（Tab 切换）"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加亮工具提亮 · 加深工具壓暗 · 海綿工具調整飽和度（Tab 切換）"
+          }
+        }
+      }
+    },
     "Done": {
       "localizations": {
         "de": {
@@ -24108,7 +24423,52 @@
         }
       }
     },
-    "Edit multi-stop gradient": {},
+    "Edit multi-stop gradient": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mehrstufigen Verlauf bearbeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar degradado de varios puntos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier le dégradé à plusieurs étapes"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "マルチストップグラデーションを編集"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "다중 정지점 그라디언트 편집"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "编辑多色标渐变"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "編輯多色標漸層"
+          }
+        }
+      }
+    },
     "Editable Photoshop text becomes pixels and can’t be retyped.": {
       "extractionState": "manual",
       "localizations": {
@@ -38412,7 +38772,52 @@
         }
       }
     },
-    "Keeps fine detail above this radius centered on 50% gray; blend with Overlay or Soft Light to sharpen": {},
+    "Keeps fine detail above this radius centered on 50% gray; blend with Overlay or Soft Light to sharpen": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Behält feine Details oberhalb dieses Radius um 50 % Grau bei; zum Schärfen mit „Ineinanderkopieren“ oder „Weiches Licht“ mischen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserva el detalle fino por encima de este radio centrado en gris al 50 %; fusiona con Superponer o Luz suave para enfocar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserve les détails fins au-dessus de ce rayon centrés sur un gris à 50 % ; fusionnez avec Incrustation ou Lumière tamisée pour accentuer la netteté"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "この半径より細かいディテールを 50% グレー基準で残します。オーバーレイやソフトライトで合成するとシャープになります"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "이 반경보다 미세한 디테일을 50% 회색 기준으로 유지합니다. 오버레이 또는 소프트 라이트와 혼합해 선명하게 만드세요"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 50% 灰为基准保留大于该半径的细节；搭配叠加或柔光混合模式可用于锐化"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "以 50% 灰為基準保留大於此半徑的細節；搭配覆蓋或柔光混合模式可用於銳化"
+          }
+        }
+      }
+    },
     "Keeps local contrast after luminance smoothing.": {
       "extractionState": "manual",
       "localizations": {
@@ -41477,7 +41882,52 @@
         }
       }
     },
-    "Linear, Radial, Angle, Reflected, or Diamond gradient": {},
+    "Linear, Radial, Angle, Reflected, or Diamond gradient": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Linearer, radialer, Winkel-, reflektierter oder Rautenverlauf"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Degradado lineal, radial, de ángulo, reflejado o de diamante"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dégradé linéaire, radial, incliné, réfléchi ou losange"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "線形、放射状、角度、反射、またはひし形グラデーション"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "선형, 방사형, 각도, 반사 또는 다이아몬드 그라디언트"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "线性、径向、角度、对称或菱形渐变"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "線性、放射狀、角度、反射或菱形漸層"
+          }
+        }
+      }
+    },
     "Lines": {
       "extractionState": "manual",
       "localizations": {
@@ -41875,7 +42325,52 @@
         }
       }
     },
-    "Liquify pushes pixels · Blur softens · Smudge drags color · Sharpen crisps edges": {},
+    "Liquify pushes pixels · Blur softens · Smudge drags color · Sharpen crisps edges": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verflüssigen verschiebt Pixel · Weichzeichner macht weich · Wischfinger zieht Farbe · Scharfzeichner betont Kanten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Licuar empuja píxeles · Desenfocar suaviza · Dedo arrastra color · Enfocar define bordes"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fluidité pousse les pixels · Flou adoucit · Doigt étire la couleur · Netteté accentue les bords"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ゆがみでピクセルを移動 · ぼかしで柔らかく · 指先で色を伸ばす · シャープで輪郭をくっきり"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "픽셀 유동화로 밀기 · 흐림으로 부드럽게 · 문지르기로 색 끌기 · 선명하게로 경계 강조"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "液化推移像素 · 模糊柔化 · 涂抹拖拽颜色 · 锐化清晰边缘"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "液化推移像素 · 模糊柔化 · 塗抹拖曳顏色 · 銳化清晰邊緣"
+          }
+        }
+      }
+    },
     "Load .cube…": {
       "localizations": {
         "en": {
@@ -51932,7 +52427,52 @@
         }
       }
     },
-    "Panel": {},
+    "Panel": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bedienfeld"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panel"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Panneau"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "パネル"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "패널"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面板"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "面板"
+          }
+        }
+      }
+    },
     "Panels": {
       "localizations": {
         "en": {
@@ -53803,7 +54343,52 @@
         }
       }
     },
-    "Preserve hue and avoid clipping colors while dodging or burning": {},
+    "Preserve hue and avoid clipping colors while dodging or burning": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbton erhalten und Farb-Clipping beim Abwedeln oder Nachbelichten vermeiden"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conservar el tono y evitar el recorte de color al sobreexponer o subexponer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Préserver la teinte et éviter l’écrêtage des couleurs lors de l’éclaircissement ou de l’assombrissement"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆い焼き・焼き込み時に色相を保ち、色のクリッピングを防ぎます"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닷지 또는 번 작업 시 색조를 유지하고 색상 클리핑을 방지합니다"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减淡或加深时保持色相，避免颜色溢出裁切"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加亮或加深時保持色相，避免顏色溢位裁切"
+          }
+        }
+      }
+    },
     "Preserves colored edges while color noise is reduced.": {
       "extractionState": "manual",
       "localizations": {
@@ -57472,7 +58057,52 @@
         }
       }
     },
-    "Remove color stop": {},
+    "Remove color stop": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbstopp entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar parada de color"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer l’étape de couleur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カラー分岐点を削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색상 정지점 제거"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除色标"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "移除色標"
+          }
+        }
+      }
+    },
     "Remove every guide line.": {
       "localizations": {
         "de": {
@@ -59667,6 +60297,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "標尺"
+          }
+        }
+      }
+    },
+    "Same for all": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Für alle gleich"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Igual para todos"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Identique pour tous"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "すべて同じ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "모두 동일"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部相同"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "全部相同"
           }
         }
       }
@@ -66646,7 +67322,52 @@
         }
       }
     },
-    "Sponge Mode": {},
+    "Sponge Mode": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schwamm-Modus"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modo de esponja"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mode éponge"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "スポンジモード"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "스펀지 모드"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海绵模式"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "海綿模式"
+          }
+        }
+      }
+    },
     "Spot Healing": {
       "extractionState": "manual",
       "localizations": {
@@ -71875,7 +72596,52 @@
         }
       }
     },
-    "Tonal range affected by Dodge or Burn": {},
+    "Tonal range affected by Dodge or Burn": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tonwertbereich für Abwedler oder Nachbelichter"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rango tonal afectado por Sobreexponer o Subexponer"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Gamme tonale affectée par Densité − ou Densité +"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "覆い焼き・焼き込みが影響するトーン範囲"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "닷지 또는 번이 적용되는 톤 범위"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "减淡或加深作用的色调范围"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "加亮或加深作用的色調範圍"
+          }
+        }
+      }
+    },
     "Tones": {
       "extractionState": "manual",
       "localizations": {
@@ -77290,6 +78056,52 @@
         }
       }
     },
+    "Zoom in": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vergrößern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Acercar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom avant"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "拡大"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "확대"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放大"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "放大"
+          }
+        }
+      }
+    },
     "Zoom in (⌘+)": {
       "localizations": {
         "de": {
@@ -77378,6 +78190,52 @@
           "stringUnit": {
             "state": "translated",
             "value": "放大（⌘+），當前為 %@。在 100%% 下，匯出影象的每個畫素對應一個螢幕畫素。"
+          }
+        }
+      }
+    },
+    "Zoom out": {
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verkleinern"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Alejar"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Zoom arrière"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮小"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "축소"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "缩小"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "縮小"
           }
         }
       }

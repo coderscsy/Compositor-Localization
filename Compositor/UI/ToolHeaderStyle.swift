@@ -33,7 +33,7 @@ struct ToolHeaderPill<Content: View>: View {
     }
 }
 
-private struct ToolHeaderPillButtonStyle: ButtonStyle {
+struct ToolHeaderPillButtonStyle: ButtonStyle {
     let width: CGFloat
     @Environment(\.isEnabled) private var isEnabled
 
@@ -43,6 +43,32 @@ private struct ToolHeaderPillButtonStyle: ButtonStyle {
             .frame(width: width, height: 24)
             .contentShape(Rectangle())
             .background(CompositorAppearance.ink.opacity(configuration.isPressed ? 0.14 : 0))
+    }
+}
+
+struct ToolHeaderPillDivider: View {
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        Rectangle()
+            .fill(CompositorAppearance.ink.opacity(isEnabled ? 0.12 : 0.06))
+            .frame(width: 1, height: 12)
+    }
+}
+
+struct ToolHeaderPillContainer<Content: View>: View {
+    var segmentWidth: CGFloat = 28
+    @ViewBuilder let content: Content
+    @Environment(\.isEnabled) private var isEnabled
+
+    var body: some View {
+        HStack(spacing: 0) {
+            content
+        }
+        .buttonStyle(ToolHeaderPillButtonStyle(width: segmentWidth))
+        // Fainter while disabled, as the system's own buttons go, so a dimmed pill doesn't stand out from them.
+        .background(CompositorAppearance.ink.opacity(isEnabled ? 0.09 : 0.045))
+        .clipShape(Capsule())
     }
 }
 

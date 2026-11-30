@@ -34,7 +34,7 @@ struct LayerLockControls: View {
                     }
                     .buttonStyle(.plain)
                     .disabled(!session.canToggleLayerLock(kind))
-                    .help(L10n.text(kind.rawValue))
+                    .nativeToolTip(L10n.text(kind.rawValue))
                     .accessibilityLabel(L10n.text(kind.rawValue))
                     .accessibilityAddTraits(active ? .isSelected : [])
                 }

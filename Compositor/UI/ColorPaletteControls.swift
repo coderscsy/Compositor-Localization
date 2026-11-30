@@ -56,7 +56,7 @@ struct ColorPaletteControls: View {
                 }
                 .buttonStyle(.plain)
                 .disabled(!session.canEditPalette)
-                .help("Reset colors to black and white (D)")
+                .nativeToolTip(L10n.text("Reset colors to black and white (D)"))
                 .accessibilityLabel("Reset colors")
                 Button { session.swapPaletteColors() } label: {
                     Image(systemName: "arrow.left.arrow.right")
@@ -67,7 +67,7 @@ struct ColorPaletteControls: View {
                 .buttonStyle(.plain)
                 .foregroundStyle(.secondary)
                 .disabled(!session.canEditPalette)
-                .help("Swap foreground and background (X)")
+                .nativeToolTip(L10n.text("Swap foreground and background (X)"))
                 .accessibilityLabel("Swap colors")
             }
         }
@@ -101,7 +101,7 @@ struct ColorPaletteControls: View {
         } label: {
             ColorSwatch(color: Color(nsColor: session.paletteColor(background: background).nsColor), size: 24)
         }
-        .buttonStyle(.plain).help(label).accessibilityLabel(label)
+        .buttonStyle(.plain).nativeToolTip(label).accessibilityLabel(label)
         .onHover { inside in
             if inside, session.colorPicker != nil { CanvasView.eyedropperCursor.set() } else if !inside { NSCursor.arrow.set() }
         }

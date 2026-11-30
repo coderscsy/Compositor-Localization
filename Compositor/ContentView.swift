@@ -230,7 +230,7 @@ struct ContentView: View {
                 }
                     .buttonStyle(EditorToolbarPillStyle(circular: true))
                     .accessibilityLabel("New canvas")
-                    .help("New canvas (⌘N)").accessibilityIdentifier("newCanvasToolbar")
+                    .nativeToolTip(L10n.text("New canvas (⌘N)")).accessibilityIdentifier("newCanvasToolbar")
                     .disabled(session.isImporting || session.showsBusy || session.levels != nil)
                     .modifier(NewProjectDropTarget(workspace: applicationDelegate?.workspace))
             }
@@ -252,19 +252,19 @@ struct ContentView: View {
             ToolbarItem(placement: .primaryAction) {
                 HStack(spacing: 6) {
                     Button("Fit") { session.fit() }
-                        .help("Fit canvas in window (⌘0)").accessibilityIdentifier("fitCanvas")
+                        .nativeToolTip(L10n.text("Fit canvas in window (⌘0)")).accessibilityIdentifier("fitCanvas")
                     Button { session.zoom(to: 1) } label: {
                         Text("100%").padding(.horizontal, 8)
                     }
-                        .help("Actual pixels (⌘1)").accessibilityIdentifier("actualPixels")
+                        .nativeToolTip(L10n.text("Actual pixels (⌘1)")).accessibilityIdentifier("actualPixels")
                     Button { session.zoomKeyboard(by: 1) } label: {
                         Image(systemName: "plus.magnifyingglass")
                     }
-                    .help("Zoom in (⌘+)").accessibilityLabel("Zoom in")
+                    .nativeToolTip(L10n.text("Zoom in (⌘+)")).accessibilityLabel("Zoom in")
                     Button { session.zoomKeyboard(by: -1) } label: {
                         Image(systemName: "minus.magnifyingglass")
                     }
-                    .help("Zoom out (⌘−)").accessibilityLabel("Zoom out")
+                    .nativeToolTip(L10n.text("Zoom out (⌘−)")).accessibilityLabel("Zoom out")
                 }
                 .buttonStyle(EditorToolbarPillStyle())
                 .disabled(session.document == nil)

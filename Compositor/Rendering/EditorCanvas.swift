@@ -2710,9 +2710,13 @@ final class CanvasView: NSView {
             window?.invalidateCursorRects(for: self)
             refreshPointerCursor()
         } else if event.modifierFlags.intersection([.command, .control, .option]).isEmpty {
-            switch event.charactersIgnoringModifiers?.lowercased() {
-            case "x": session.swapPaletteColors()
-            case "d": session.resetPaletteColors()
+            let key = event.charactersIgnoringModifiers?.lowercased()
+            if key == "x" || (!event.modifierFlags.contains(.shift) && event.keyCode == 7) {
+                session.swapPaletteColors()
+            } else if key == "d" || (!event.modifierFlags.contains(.shift) && event.keyCode == 2) {
+                session.resetPaletteColors()
+            } else {
+            switch key {
             case "b": session.selectTool(.brush); session.brushMode = .paint
             case "e": session.selectTool(.brush); session.brushMode = .erase
             case "j": session.selectTool(.spotHealing)
@@ -2746,6 +2750,7 @@ final class CanvasView: NSView {
             case "h": session.selectTool(.hand)
             case "z": session.selectTool(.zoom)
             default: super.keyDown(with: event)
+            }
             }
         } else { super.keyDown(with: event) }
     }

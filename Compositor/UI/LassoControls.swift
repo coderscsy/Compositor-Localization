@@ -131,16 +131,16 @@ struct LassoControls: View {
                                 change: { session.selectionModifyAmount = Int(min(500, max(1, $0.rounded()))) })
             }
             .help("How many pixels to expand, contract or feather the selection by")
-            ToolHeaderPill {
-                ForEach(EditorSession.SelectionAmountOperation.allCases, id: \.self) { operation in
+            ToolHeaderPillContainer {
+                ForEach(Array(EditorSession.SelectionAmountOperation.allCases.enumerated()), id: \.element) { index, operation in
+                    if index > 0 { ToolHeaderPillDivider() }
                     Button {
                         session.modifySelection(operation, by: session.selectionModifyAmount)
                     } label: {
                         SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                     }
-                    .contentShape(Rectangle())
                     .accessibilityLabel(L10n.text(operation.rawValue))
-                    .help(L10n.text(operation.rawValue + " the selection by this many pixels"))
+                    .nativeToolTip(L10n.text(operation.rawValue + " the selection by this many pixels"))
                 }
             }
         }

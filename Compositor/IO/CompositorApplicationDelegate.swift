@@ -112,6 +112,28 @@ final class CompositorApplicationDelegate: NSObject, NSApplicationDelegate {
             text.keyDown(with: event)
             return nil
         }
+        // Photoshop-style X (swap colors) and D (reset to black & white) should work anywhere in the editor
+        // window when not typing text, even if focus recently moved off the canvas to a toolbar control.
+        NSEvent.addLocalMonitorForEvents(matching: .keyDown) { [weak self] event in
+            guard let self,
+                  event.modifierFlags.intersection([.command, .control, .option, .shift]).isEmpty,
+                  NSApp.keyWindow === self.projects.window,
+                  self.projects.window?.attachedSheet == nil,
+                  !(NSApp.keyWindow?.firstResponder is NSText),
+                  !(NSApp.keyWindow?.firstResponder is CanvasView),
+                  self.session.textDraft == nil,
+                  self.session.canEditPalette else { return event }
+            let ch = event.charactersIgnoringModifiers?.lowercased()
+            if ch == "x" || event.keyCode == 7 {
+                self.session.swapPaletteColors()
+                return nil
+            }
+            if ch == "d" || event.keyCode == 2 {
+                self.session.resetPaletteColors()
+                return nil
+            }
+            return event
+        }
         // Run as the menu opens (no queue), before it's drawn.
         NotificationCenter.default.addObserver(forName: NSMenu.didBeginTrackingNotification, object: nil, queue: nil) { _ in
             MainActor.assumeIsolated { Self.removeSystemExtras() }
