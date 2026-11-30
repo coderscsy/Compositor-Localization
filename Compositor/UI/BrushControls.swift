@@ -15,10 +15,10 @@ struct BrushControls: View {
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
                     if session.tool == .brush {
-                        Picker("Mode", selection: $session.brushMode) {
-                            ForEach(BrushToolMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                        }
-                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                        CompositorSegmentedPicker("Mode", selection: $session.brushMode,
+                                                 options: BrushToolMode.allCases) {
+                            Text(L10n.text($0.rawValue))
+                        }.fixedSize()
                         .help("Paint with the foreground color (B), or erase pixels away (E)")
                         if session.brushMode == .paint && !session.isMaskSelected {
                             Picker("Blend Mode", selection: $session.brushSettings.blendMode) {
@@ -29,10 +29,10 @@ struct BrushControls: View {
                         }
                     }
                     if session.tool == .blur {
-                        Picker("Mode", selection: $session.blurMode) {
-                            ForEach(BlurToolMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                        }
-                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                        CompositorSegmentedPicker("Mode", selection: $session.blurMode,
+                                                 options: BlurToolMode.allCases) {
+                            Text(L10n.text($0.rawValue))
+                        }.fixedSize()
                         .help("Liquify pushes pixels · Blur softens · Smudge drags color · Sharpen crisps edges")
                         if session.blurMode == .liquify {
                             Picker("Liquify Brush", selection: $session.liquifyMode) {
@@ -45,16 +45,16 @@ struct BrushControls: View {
                         }
                     }
                     if session.tool == .tone {
-                        Picker("Mode", selection: $session.toneSettings.mode) {
-                            ForEach(ToneToolMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                        }
-                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                        CompositorSegmentedPicker("Mode", selection: $session.toneSettings.mode,
+                                                 options: ToneToolMode.allCases) {
+                            Text(L10n.text($0.rawValue))
+                        }.fixedSize()
                         .help("Dodge lightens · Burn darkens · Sponge shifts saturation (Tab)")
                         if session.toneSettings.mode == .sponge {
-                            Picker("Sponge Mode", selection: $session.toneSettings.spongeMode) {
-                                ForEach(SpongeMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                            }
-                            .pickerStyle(.segmented).labelsHidden().fixedSize()
+                            CompositorSegmentedPicker("Sponge Mode", selection: $session.toneSettings.spongeMode,
+                                                     options: SpongeMode.allCases) {
+                                Text(L10n.text($0.rawValue))
+                            }.fixedSize()
                         } else {
                             Picker("Range", selection: $session.toneSettings.range) {
                                 ForEach(ToneRange.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
@@ -66,33 +66,31 @@ struct BrushControls: View {
                         }
                     }
                     if session.tool == .spotHealing {
-                        Picker("Healing Mode", selection: $session.healingToolMode) {
-                            ForEach(HealingToolMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                        }
-                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                        CompositorSegmentedPicker("Healing Mode", selection: $session.healingToolMode,
+                                                 options: HealingToolMode.allCases) {
+                            Text(L10n.text($0.rawValue))
+                        }.fixedSize()
                         if session.healingToolMode == .spot {
-                            Picker("Type", selection: $session.spotHealingMode) {
-                                ForEach(SpotHealingMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                            }
-                            .pickerStyle(.segmented).labelsHidden().fixedSize()
+                            CompositorSegmentedPicker("Type", selection: $session.spotHealingMode,
+                                                     options: SpotHealingMode.allCases) {
+                                Text(L10n.text($0.rawValue))
+                            }.fixedSize()
                             .accessibilityIdentifier("spotHealingType")
                         } else {
                             Toggle("Aligned", isOn: $session.cloneSettings.aligned)
-                            Picker("Sample", selection: $session.cloneSettings.sampleAllLayers) {
-                                Text("This Layer").tag(false)
-                                Text("All Layers").tag(true)
-                            }
-                            .pickerStyle(.segmented).labelsHidden().fixedSize()
+                            CompositorSegmentedPicker("Sample", selection: $session.cloneSettings.sampleAllLayers,
+                                                     options: [false, true]) {
+                                Text(L10n.text($0 ? "All Layers" : "This Layer"))
+                            }.fixedSize()
                         }
                     }
                     if session.tool == .cloneStamp {
                         Toggle("Aligned", isOn: $session.cloneSettings.aligned)
                             .help("Keep the source moving with the brush between strokes; off starts every stroke at the source point")
-                        Picker("Sample", selection: $session.cloneSettings.sampleAllLayers) {
-                            Text("This Layer").tag(false)
-                            Text("All Layers").tag(true)
-                        }
-                        .pickerStyle(.segmented).labelsHidden().fixedSize()
+                        CompositorSegmentedPicker("Sample", selection: $session.cloneSettings.sampleAllLayers,
+                                                 options: [false, true]) {
+                            $0 ? Text("All Layers") : Text("This Layer")
+                        }.fixedSize()
                         .help("Copy from the active layer only, or from every visible layer as shown")
                     }
                     HStack(spacing: 6) {
@@ -219,6 +217,7 @@ struct BrushControls: View {
 
 /// A pressure button: square, the height of the field beside it, which it sits close to.
 private struct PenPressureToggleStyle: ToggleStyle {
+
     func makeBody(configuration: Configuration) -> some View {
         Button { configuration.isOn.toggle() } label: {
             let shape = RoundedRectangle(cornerRadius: 5, style: .continuous)

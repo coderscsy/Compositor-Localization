@@ -10,10 +10,10 @@ struct GradientControls: View {
             Text(L10n.text(session.fillToolMode.rawValue)).font(ToolHeaderStyle.titleFont)
             ScrollView(.horizontal) {
                 HStack(spacing: 12) {
-                    Picker("Tool", selection: $session.fillToolMode) {
-                        ForEach(FillToolMode.allCases, id: \.self) { Text(L10n.text($0.rawValue)).tag($0) }
-                    }
-                    .pickerStyle(.segmented).labelsHidden().fixedSize()
+                    CompositorSegmentedPicker("Tool", selection: $session.fillToolMode,
+                                             options: FillToolMode.allCases) {
+                        Text(L10n.text($0.rawValue))
+                    }.fixedSize()
                     if session.fillToolMode == .paintBucket {
                         if !session.isMaskSelected {
                             Picker("Blend Mode", selection: $session.paintBucketSettings.blendMode) {

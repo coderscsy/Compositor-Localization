@@ -81,6 +81,7 @@ private struct LayersUnavailableView<Content: View>: View {
 
 /// The buttons under the layers: new layer, folder, mask, adjustment and filter layers, effects, and delete.
 struct LayersFooter: View {
+    static let height: CGFloat = 48
     let session: EditorSession
     private var deleteLabel: String {
         L10n.text(session.selectedEffect != nil ? "Delete selected effect"
@@ -121,6 +122,7 @@ struct LayersFooter: View {
         }
         .buttonStyle(.plain).foregroundStyle(.secondary)
         .padding(.horizontal, 8).padding(.vertical, 4) // Plus the hit areas' 8 and 12: the original 16.
+        .frame(height: Self.height)
     }
 }
 
@@ -138,7 +140,7 @@ struct FooterMenu<Icon: View>: View {
                 icon()
                 Image(systemName: "chevron.down").font(.system(size: 7, weight: .bold))
             }
-            .foregroundStyle(isEnabled ? AnyShapeStyle(.primary) : AnyShapeStyle(Color.white.opacity(0.5)))
+            .foregroundStyle(isEnabled ? AnyShapeStyle(.primary) : AnyShapeStyle(CompositorAppearance.ink.opacity(0.5)))
             .background(FooterMenuAnchorView(anchor: anchor))
             // As wide as a pop-up button's, its arrow taking the room the plain buttons give to padding; as tall as theirs.
             .padding(.horizontal, 4).padding(.vertical, 12)
@@ -228,7 +230,7 @@ struct FooterIcon: View {
         // Disabled, as dim as the menus' icons (a quarter-strength white, measured): SwiftUI halves a disabled
         // button's own color again, so the button asks for half-strength white.
         Image(systemName: systemName)
-            .foregroundStyle(isEnabled ? AnyShapeStyle(.primary) : AnyShapeStyle(Color.white.opacity(0.5)))
+            .foregroundStyle(isEnabled ? AnyShapeStyle(.primary) : AnyShapeStyle(CompositorAppearance.ink.opacity(0.5)))
             .footerHitArea()
     }
 }

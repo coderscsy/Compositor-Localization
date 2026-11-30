@@ -1,24 +1,39 @@
 import SwiftUI
 
-struct LanguageSettingsView: View {
+struct LanguageSettingsContent: View {
     @State private var selection = InterfaceLanguage.selection
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 12) {
-            Picker("Interface Language", selection: $selection) {
-                Text("System Default").tag("")
-                ForEach(InterfaceLanguage.available, id: \.self) { code in
-                    Text(verbatim: Locale(identifier: code).localizedString(forIdentifier: code) ?? code).tag(code)
+        VStack(alignment: .leading, spacing: 6) {
+            HStack {
+                Text("Interface Language")
+                    .font(.system(size: 13, weight: .semibold))
+                Spacer()
+                Picker("Interface Language", selection: $selection) {
+                    Text("System Default").tag("")
+                    ForEach(InterfaceLanguage.available, id: \.self) { code in
+                        Text(verbatim: Locale(identifier: code).localizedString(forIdentifier: code) ?? code).tag(code)
+                    }
                 }
+                .pickerStyle(.menu)
+                .labelsHidden()
+                .controlSize(.small)
+                .fixedSize()
+                .onChange(of: selection) { _, language in InterfaceLanguage.select(language) }
             }
-            .pickerStyle(.menu)
-            .onChange(of: selection) { _, language in InterfaceLanguage.select(language) }
 
             Text("Quit and reopen Compositor to apply the language change.")
+                .font(.system(size: 11))
                 .foregroundStyle(.secondary)
         }
-        .scenePadding()
-        .frame(width: 420)
+    }
+}
+
+struct LanguageSettingsView: View {
+    var body: some View {
+        LanguageSettingsContent()
+            .scenePadding()
+            .frame(width: 420)
     }
 }
 

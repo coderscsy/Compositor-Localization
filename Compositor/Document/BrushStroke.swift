@@ -66,6 +66,17 @@ nonisolated struct BrushSettings: Sendable {
             || roundness != 1 || abs(angle) > 0.01 || scatterCount != 1 || variesDabs
     }
 
+    var usesAirbrushFalloff = false
+    private var feather: CGFloat {
+        usesAirbrushFalloff && antialiased ? (1 - hardness) * (1 - hardness) : 0
+    }
+    // Extend the faint fringe past the nominal diameter so a softer stroke keeps its visible width.
+    var tipDiameter: CGFloat { diameter * (1 + 0.35 * feather) }
+    // Shared by software dabs and Metal's continuous deposition integral.
+    var dabSpacing: CGFloat {
+        max(0.25, tipDiameter * (hardness >= 1 ? 0.015 : 0.025 + 0.135 * feather))
+    }
+
     /// What a press of `pressure` (0–1) does to the tip: its size as a share of the full diameter, and its strength.
     func dynamics(_ pressure: CGFloat) -> (scale: CGFloat, strength: CGFloat) {
         let pressure = pressure.isFinite ? min(1, max(0, pressure)) : 1
@@ -338,13 +349,14 @@ final class BrushStroke {
         let scaleY = hypot(pixelToDocument.c, pixelToDocument.d)
         let square = abs(pixelToDocument.b) < 1e-9 && abs(pixelToDocument.c) < 1e-9
             && scaleX > 1e-9 && abs(scaleX - scaleY) < 1e-9
-        let gridDiameter = settings.diameter / scaleX
+        let baseDiameter = sampledTip == nil ? settings.tipDiameter : settings.diameter
+        let gridDiameter = baseDiameter / scaleX
         let roundDabs = sampledTip == nil && settings.roundness == 1
         gridTip = gpu == nil && roundDabs && settings.antialiased && square && gridDiameter >= 1 && gridDiameter <= Self.gridTipLimit
             ? try Self.tip(diameter: gridDiameter, hardness: settings.hardness, falloff: falloff) : nil
         // Drawn through the tile transform, the stamp is rendered as finely as the layer's pixels: magnified onto
         // the finer grid of a scaled-down layer, it left blocky dabs that showed once the layer was scaled back up.
-        let stampDiameter = settings.diameter / min(1, scaleX, scaleY)
+        let stampDiameter = baseDiameter / min(1, scaleX, scaleY)
         stamp = gpu == nil && roundDabs && settings.antialiased && gridTip == nil && stampDiameter <= Self.stampLimit
             ? try Self.tip(diameter: stampDiameter, hardness: settings.hardness, falloff: falloff) : nil
     }
@@ -473,7 +485,7 @@ final class BrushStroke {
     }
 
     private func segment(_ a: CGPoint, _ b: CGPoint, _ pressureA: CGFloat, _ pressureB: CGFloat) -> BrushSegment {
-        let radius = settings.diameter / 2
+        let radius = settings.tipDiameter / 2
         let start = settings.dynamics(pressureA), end = settings.dynamics(pressureB)
         return BrushSegment(line: SIMD4(Float(a.x), Float(a.y), Float(b.x), Float(b.y)),
                             dynamics: SIMD4(Float(radius * start.scale), Float(radius * end.scale),
@@ -516,7 +528,7 @@ final class BrushStroke {
 
     private func continuousKeys(_ segments: [BrushSegment]) -> Set<Int> {
         var keys = Set<Int>()
-        let reach = settings.diameter / 2 + 2
+        let reach = settings.tipDiameter / 2 + 2
         let inverse = pixelToDocument.inverted()
         let columns = (width + Self.tileSize - 1) / Self.tileSize
         for s in segments.map(\.line) {
@@ -620,8 +632,13 @@ final class BrushStroke {
 
     /// Lays evenly spaced dabs along a straight run from the previous dab position.
     private func walk(to point: CGPoint, pressure: CGFloat = 1, changed: inout Set<Int>) throws {
-        let fraction = settings.spacing ?? (sampledTip == nil ? Self.spacingFraction(settings.hardness) : 0.25)
-        let spacing = max(0.25, settings.diameter * fraction)
+        let spacing: CGFloat = if let fraction = settings.spacing {
+            max(0.25, settings.diameter * fraction)
+        } else if sampledTip == nil {
+            settings.dabSpacing
+        } else {
+            max(0.25, settings.diameter * 0.25)
+        }
         if let previous {
             let dx = point.x - previous.x, dy = point.y - previous.y
             let length = hypot(dx, dy)
@@ -825,13 +842,15 @@ final class BrushStroke {
 
     private var maximumDabReach: CGFloat {
         // A rotated rectangular tip can reach to the diagonal of its enclosing square.
-        let tipReach = settings.diameter / 2 * (transformsTip ? sqrt(2) : 1)
+        let baseDiameter = sampledTip == nil ? settings.tipDiameter : settings.diameter
+        let tipReach = baseDiameter / 2 * (transformsTip ? sqrt(2) : 1)
         return tipReach + settings.diameter * settings.scatter
     }
 
     private func layDabs(at point: CGPoint, pressure: CGFloat, direction: CGPoint, changed: inout Set<Int>) throws {
         let dynamics = settings.dynamics(pressure)
-        let radius = settings.diameter / 2 * dynamics.scale
+        let baseDiameter = sampledTip == nil ? settings.tipDiameter : settings.diameter
+        let radius = baseDiameter / 2 * dynamics.scale
         let strength = dynamics.strength * settings.flow
         guard strength > 0 else { return }
         for _ in 0..<settings.scatterCount {
@@ -873,7 +892,8 @@ final class BrushStroke {
     private func dab(_ point: CGPoint, radius: CGFloat, strength: CGFloat, rotation: CGFloat,
                      changed: inout Set<Int>) throws {
         // A dab smaller or fainter than the full tip is drawn rather than blitted from the full-size one.
-        let full = radius == settings.diameter / 2 && strength == 1
+        let baseDiameter = sampledTip == nil ? settings.tipDiameter : settings.diameter
+        let full = radius == baseDiameter / 2 && strength == 1
         let circle = CGRect(x: point.x - radius, y: point.y - radius, width: radius * 2, height: radius * 2)
         let shaped = transformsTip
         let tipRect = shaped ? localTipRect(radius: radius) : .zero

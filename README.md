@@ -46,6 +46,10 @@ For the signed and notarized upstream app, see [Robbie Tilton’s release page](
 
 The inherited `scripts/release.sh`, `scripts/publish.sh`, and `appcast.xml` belong to the upstream release process.
 
+## Automation
+
+AI apps that speak MCP, such as ChatGPT, Claude and Claude Code, can work in Compositor: turn on **Allow MCP control** in Settings and connect your app from there. See [docs/mcp.md](docs/mcp.md).
+
 ## Report issues and contribute
 
 Use this fork’s [issue tracker](https://github.com/coderscsy/Compositor-Localization/issues) for macOS bugs and translation issues. Include your interface language, the affected menu or panel, the text you see, and your Compositor and macOS versions. A screenshot of the affected area helps when it can be shared.

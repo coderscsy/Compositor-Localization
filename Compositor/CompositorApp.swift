@@ -109,6 +109,10 @@ struct CompositorApp: App {
                         .disabled(session.document == nil || !applicationDelegate.projects.canStart)
                     Divider()
                     Button("Close Project") {
+                        if let window = NSApp.keyWindow, window.identifier == SettingsWindowMarker.identifier {
+                            window.close()
+                            return
+                        }
                         if let window = applicationDelegate.projects.window {
                             Task { await applicationDelegate.projects.close(window) }
                         }
@@ -194,7 +198,7 @@ struct CompositorApp: App {
                                 Toggle("Distances", isOn: Binding(get: { session.showsDistances }, set: { session.showsDistances = $0 }))
                                     .disabled(session.document == nil)
                             }
-                            Button("Grid Settings…") { Task { await applicationDelegate.projects.gridSettings() } }
+                            Button("Grid Settings…") { applicationDelegate.projects.gridSettings() }
                                 .disabled(session.document == nil)
                             Toggle("Rulers", isOn: Binding(get: { session.showsRulers }, set: { session.showsRulers = $0 }))
                                 .configuredKeyboardShortcut("r").disabled(session.document == nil)
@@ -271,7 +275,6 @@ struct CompositorApp: App {
                 }
                 CommandGroup(after: .pasteboard) {
                     Divider()
-                    Button("Keyboard Shortcuts…") { ShortcutSettings.shared.show() }
                     // Photoshop's fill shortcuts; in a text field they keep their text meaning.
                     Button("Fill with Foreground Color") {
                         if NSApp.isEditingText {
@@ -519,7 +522,7 @@ struct CompositorApp: App {
                 }
             }
         Settings {
-            LanguageSettingsView()
+            CompositorSettingsView(updater: applicationDelegate.updater).roundedControls()
         }
     }
 

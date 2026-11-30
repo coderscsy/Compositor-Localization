@@ -74,6 +74,7 @@ nonisolated struct ProjectLayerRecord: Codable, Sendable {
     var vectorMask: LayerVectorMask? = nil
     /// The embedded animation and masks scoped to individual frames. Missing before version 27.
     var gif: ProjectGIFRecord? = nil
+    var movie: MovieLink? = nil
 }
 
 nonisolated struct ProjectGIFRecord: Codable, Sendable {
@@ -354,6 +355,10 @@ actor ProjectStore {
         guard (1...DocumentLimits.maxSide).contains(manifest.width), (1...DocumentLimits.maxSide).contains(manifest.height),
               manifest.layers.count <= 10_000 else { throw ProjectError.tooLarge }
         for layer in manifest.layers {
+            if let movie = layer.movie {
+                guard manifest.version >= 23, layer.imageFile != nil, layer.isGroup != true, layer.gif == nil,
+                      movie.duration.isFinite, movie.duration > 0, (0...movie.duration).contains(movie.seconds) else { throw ProjectError.invalid }
+            }
             if layer.shape?.smoothing == true {
                 guard manifest.version >= 14 else { throw ProjectError.invalid }
             }

@@ -52,13 +52,12 @@ struct EffectsSheet: View {
             }), range: 0...100, unit: "%")
             HStack(spacing: 10) {
                 Text("Position").frame(width: 64, alignment: .leading)
-                Picker("Position", selection: Binding(get: { effect.resolvedPosition }, set: { pos in
+                CompositorSegmentedPicker("Position", selection: Binding(get: { effect.resolvedPosition }, set: { pos in
                     session.changeEffects { $0.stroke?.resolvedPosition = pos }
-                })) {
-                    ForEach(StrokePosition.allCases, id: \.self) { pos in
-                        Text(L10n.text(pos.rawValue)).tag(pos)
-                    }
-                }.pickerStyle(.segmented).labelsHidden().fixedSize()
+                }),
+                                         options: StrokePosition.allCases) { pos in
+                    Text(L10n.text(pos.rawValue))
+                }.fixedSize()
                 Spacer()
             }
         }
