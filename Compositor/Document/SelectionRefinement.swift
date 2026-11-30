@@ -184,6 +184,31 @@ nonisolated enum MaskOutlineTracer {
         }
         return out
     }
+
+    /// Combines two 8-bit selection masks with replace/add/subtract in O(W × H) time.
+    static func combineMasks(current: [UInt8]?, incoming: [UInt8], mode: SelectionMode) -> [UInt8] {
+        switch mode {
+        case .replace:
+            return incoming
+        case .add:
+            guard let current, current.count == incoming.count else { return incoming }
+            var out = [UInt8](repeating: 0, count: incoming.count)
+            for i in 0..<incoming.count { out[i] = max(current[i], incoming[i]) }
+            return out
+        case .subtract:
+            guard let current, current.count == incoming.count else { return [UInt8](repeating: 0, count: incoming.count) }
+            var out = [UInt8](repeating: 0, count: incoming.count)
+            for i in 0..<incoming.count { out[i] = incoming[i] >= 128 ? 0 : current[i] }
+            return out
+        }
+    }
+
+    /// Inverts an 8-bit selection mask in O(W × H) time.
+    static func invertMask(_ bytes: [UInt8]) -> [UInt8] {
+        var out = [UInt8](repeating: 0, count: bytes.count)
+        for i in 0..<bytes.count { out[i] = bytes[i] >= 128 ? 0 : 255 }
+        return out
+    }
 }
 
 /// Interactive Quick Mask (`Q`) editing state: 255 = selected (clear), 0 = masked (50% ruby overlay).

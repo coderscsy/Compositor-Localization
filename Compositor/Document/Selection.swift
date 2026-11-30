@@ -413,6 +413,23 @@ extension EditorSession {
 
     func applySelection(_ shape: CGPath, mode: SelectionMode, name: String) {
         guard let document, canEditSelection else { return }
+        if mode == .subtract, selection == nil { return }
+        let isComplex = MaskOutlineTracer.pathExceedsElementLimit(shape)
+            || (selection.map { MaskOutlineTracer.pathExceedsElementLimit($0.path) } ?? false)
+        if isComplex {
+            let w = document.width, h = document.height
+            let incomingSel = DocumentSelection(path: shape, antialiased: false)
+            guard let inCov = try? incomingSel.coverage(width: w, height: h),
+                  let inBytes = MaskOutlineTracer.grayscaleBytes(of: inCov, width: w, height: h) else { return }
+            let curBytes: [UInt8]? = if mode != .replace, let current = selection,
+                let curCov = try? current.coverage(width: w, height: h) {
+                MaskOutlineTracer.grayscaleBytes(of: curCov, width: w, height: h)
+            } else { nil }
+            let combined = MaskOutlineTracer.combineMasks(current: curBytes, incoming: inBytes, mode: mode)
+            let traced = MaskOutlineTracer.trace(mask: combined, width: w, height: h, threshold: 128)
+            setSelection(DocumentSelection(path: traced, antialiased: selectionAntialiased), name: name)
+            return
+        }
         let canvas = CGPath(rect: CGRect(origin: .zero, size: document.size), transform: nil)
         let clipped = shape.intersection(canvas, using: .winding)
         let result: CGPath
@@ -550,6 +567,16 @@ extension EditorSession {
 
     func invertSelection() {
         guard let document, let current = selection else { return }
+        if MaskOutlineTracer.pathExceedsElementLimit(current.path) {
+            let w = document.width, h = document.height
+            guard let cov = try? current.coverage(width: w, height: h),
+                  let bytes = MaskOutlineTracer.grayscaleBytes(of: cov, width: w, height: h) else { return }
+            let inverted = MaskOutlineTracer.invertMask(bytes)
+            let traced = MaskOutlineTracer.trace(mask: inverted, width: w, height: h, threshold: 128)
+            let inverse = DocumentSelection(path: traced, antialiased: current.antialiased, feather: current.feather)
+            setSelection(inverse.isEmpty ? nil : inverse, name: "Inverse")
+            return
+        }
         let canvas = CGPath(rect: CGRect(origin: .zero, size: document.size), transform: nil)
         let inverse = DocumentSelection(path: canvas.subtracting(current.path, using: .winding).withoutSlivers, antialiased: current.antialiased,
                                         feather: current.feather)

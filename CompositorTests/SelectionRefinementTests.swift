@@ -125,6 +125,9 @@ struct SelectionRefinementTests {
             session.smoothSelection(by: 3)
             session.featherSelection(by: 2)
         }
+        session.applySelection(CGPath(rect: CGRect(x: 10, y: 10, width: 30, height: 30), transform: nil), mode: .add, name: "Add")
+        session.applySelection(CGPath(rect: CGRect(x: 20, y: 20, width: 10, height: 10), transform: nil), mode: .subtract, name: "Subtract")
+        session.invertSelection()
         let elapsed = ContinuousClock.now - start
         #expect(elapsed < .seconds(5))
         let finalSelection = try #require(session.selection)
