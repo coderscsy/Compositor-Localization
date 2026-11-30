@@ -118,16 +118,19 @@ struct LassoControls: View {
         }
     }
 
-    /// Expand, Contract and Feather, sharing one pixel amount (1–500, default 5); all disabled without a selection.
+    /// Expand, Contract, Feather, Border and Smooth, sharing one pixel amount (1–500, default 5); all disabled without a selection.
     private var modifyControls: some View {
         HStack(spacing: 6) {
-            Text("Size").scrubbable(sensitivity: 1, value: $session.selectionModifyAmount, range: 1...500)
-            TextField("Size", value: Binding(get: { session.selectionModifyAmount },
-                                             set: { session.selectionModifyAmount = min(500, max(1, $0)) }),
-                      format: .number)
-                .frame(width: ToolHeaderStyle.threeDigits).textFieldStyle(.roundedBorder)
-                .arrowSteps(value: { Double(session.selectionModifyAmount) },
-                            change: { session.selectionModifyAmount = Int(min(500, max(1, $0.rounded()))) })
+            HStack(spacing: 6) {
+                Text("Size").scrubbable(sensitivity: 1, value: $session.selectionModifyAmount, range: 1...500)
+                TextField("Size", value: Binding(get: { session.selectionModifyAmount },
+                                                 set: { session.selectionModifyAmount = min(500, max(1, $0)) }),
+                          format: .number)
+                    .frame(width: ToolHeaderStyle.threeDigits).textFieldStyle(.roundedBorder)
+                    .arrowSteps(value: { Double(session.selectionModifyAmount) },
+                                change: { session.selectionModifyAmount = Int(min(500, max(1, $0.rounded()))) })
+            }
+            .help("How many pixels to expand, contract or feather the selection by")
             ToolHeaderPill {
                 ForEach(EditorSession.SelectionAmountOperation.allCases, id: \.self) { operation in
                     Button {
@@ -135,12 +138,12 @@ struct LassoControls: View {
                     } label: {
                         SelectionModifyIcon(operation: operation).frame(width: 14, height: 14)
                     }
+                    .contentShape(Rectangle())
                     .accessibilityLabel(L10n.text(operation.rawValue))
                     .help(L10n.text(operation.rawValue + " the selection by this many pixels"))
                 }
             }
         }
-        .help("How many pixels to expand, contract or feather the selection by")
         .disabled(!session.canModifySelection)
     }
 }

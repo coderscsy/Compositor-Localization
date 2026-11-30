@@ -91,4 +91,43 @@ struct SelectionRefinementTests {
         #expect((session.document?.layers.count ?? 0) == countBefore + 1)
         #expect(session.activeLayer?.mask != nil)
     }
+
+    @Test func repeatedModifyOnComplexWandLikeSelectionStaysFastAndValid() throws {
+        let session = EditorSession()
+        session.createDocument(width: 200, height: 200)
+        // Build a jagged 400+ element path mimicking a Magic Wand selection.
+        let jagged = CGMutablePath()
+        jagged.move(to: CGPoint(x: 40, y: 40))
+        for i in 1...120 {
+            let x = 40 + CGFloat(i)
+            let y: CGFloat = 40 + (i.isMultiple(of: 2) ? 0 : 2)
+            jagged.addLine(to: CGPoint(x: x, y: y))
+        }
+        for i in 1...120 {
+            let x: CGFloat = 160 + (i.isMultiple(of: 2) ? 0 : -2)
+            let y = 40 + CGFloat(i)
+            jagged.addLine(to: CGPoint(x: x, y: y))
+        }
+        for i in 1...120 {
+            let x = 160 - CGFloat(i)
+            let y: CGFloat = 160 + (i.isMultiple(of: 2) ? 0 : -2)
+            jagged.addLine(to: CGPoint(x: x, y: y))
+        }
+        jagged.closeSubpath()
+        #expect(MaskOutlineTracer.pathExceedsElementLimit(jagged))
+
+        session.setSelection(DocumentSelection(path: jagged), name: "Jagged Wand")
+        let start = ContinuousClock.now
+        for _ in 0..<5 {
+            session.expandSelection(by: 5)
+            session.contractSelection(by: 4)
+            session.borderSelection(by: 8)
+            session.smoothSelection(by: 3)
+            session.featherSelection(by: 2)
+        }
+        let elapsed = ContinuousClock.now - start
+        #expect(elapsed < .seconds(5))
+        let finalSelection = try #require(session.selection)
+        #expect(!finalSelection.isEmpty)
+    }
 }

@@ -48,6 +48,142 @@ nonisolated enum MaskOutlineTracer {
         }
         return bytes
     }
+
+    /// Returns true if the path contains more than `limit` elements (e.g. a pixel-traced Magic Wand selection).
+    static func pathExceedsElementLimit(_ path: CGPath, limit: Int = 200) -> Bool {
+        var count = 0
+        path.applyWithBlock { _ in
+            if count <= limit { count += 1 }
+        }
+        return count > limit
+    }
+
+    /// Exact 2D squared Euclidean distance transform (Felzenszwalb & Huttenlocher) in O(W × H) time.
+    /// Pixels where `isSeed(mask[i])` is true have distance 0. When `outsideIsSeed` is true, pixels
+    /// outside the canvas bounds also act as seeds (used for contracting away from canvas edges).
+    private static func squaredDistanceTransform(mask: [UInt8], width: Int, height: Int,
+                                                 outsideIsSeed: Bool, isSeed: (UInt8) -> Bool) -> [Float]? {
+        let inf: Float = 1e15
+        let pad = outsideIsSeed ? 1 : 0
+        let pw = width + 2 * pad
+        let ph = height + 2 * pad
+        var grid = [Float](repeating: outsideIsSeed ? 0 : inf, count: pw * ph)
+        var anySeed = outsideIsSeed
+        for y in 0..<height {
+            let srcRow = y * width
+            let dstRow = (y + pad) * pw + pad
+            for x in 0..<width {
+                if isSeed(mask[srcRow + x]) {
+                    grid[dstRow + x] = 0
+                    anySeed = true
+                } else {
+                    grid[dstRow + x] = inf
+                }
+            }
+        }
+        guard anySeed else { return nil }
+
+        let maxDim = max(pw, ph)
+        var f = [Float](repeating: 0, count: maxDim)
+        var d = [Float](repeating: 0, count: maxDim)
+        var v = [Int](repeating: 0, count: maxDim)
+        var z = [Float](repeating: 0, count: maxDim + 1)
+
+        // Vertical pass (columns)
+        for x in 0..<pw {
+            for y in 0..<ph { f[y] = grid[y * pw + x] }
+            edt1D(f, count: ph, inf: inf, out: &d, v: &v, z: &z)
+            for y in 0..<ph { grid[y * pw + x] = d[y] }
+        }
+        // Horizontal pass (rows)
+        var result = [Float](repeating: inf, count: width * height)
+        for y in 0..<height {
+            let row = (y + pad) * pw
+            for x in 0..<pw { f[x] = grid[row + x] }
+            edt1D(f, count: pw, inf: inf, out: &d, v: &v, z: &z)
+            let outRow = y * width
+            for x in 0..<width { result[outRow + x] = d[x + pad] }
+        }
+        return result
+    }
+
+    private static func edt1D(_ f: [Float], count n: Int, inf: Float,
+                              out: inout [Float], v: inout [Int], z: inout [Float]) {
+        var k = -1
+        for q in 0..<n {
+            let fq = f[q]
+            if fq >= inf { continue }
+            if k < 0 {
+                k = 0
+                v[0] = q
+                z[0] = -Float.infinity
+                z[1] = Float.infinity
+                continue
+            }
+            var s: Float = 0
+            while k >= 0 {
+                let r = v[k]
+                s = ((fq + Float(q * q)) - (f[r] + Float(r * r))) / Float(2 * (q - r))
+                if s <= z[k] {
+                    k -= 1
+                } else {
+                    break
+                }
+            }
+            k += 1
+            v[k] = q
+            z[k] = s
+            z[k + 1] = Float.infinity
+        }
+        if k < 0 {
+            for q in 0..<n { out[q] = inf }
+            return
+        }
+        var idx = 0
+        for q in 0..<n {
+            while z[idx + 1] < Float(q) { idx += 1 }
+            let diff = Float(q - v[idx])
+            out[q] = diff * diff + f[v[idx]]
+        }
+    }
+
+    /// Expands (`delta > 0`) or contracts (`delta < 0`) an 8-bit selection mask in O(W × H) time.
+    static func resizeMask(_ bytes: [UInt8], width: Int, height: Int, delta: Int) -> [UInt8] {
+        guard delta != 0, width >= 1, height >= 1, bytes.count == width * height else { return bytes }
+        let radius = Float(abs(delta))
+        let threshold2 = radius * radius
+        var out = [UInt8](repeating: 0, count: bytes.count)
+        if delta > 0 {
+            guard let dist2 = squaredDistanceTransform(mask: bytes, width: width, height: height,
+                                                       outsideIsSeed: false, isSeed: { $0 >= 128 }) else { return out }
+            for i in 0..<bytes.count where dist2[i] <= threshold2 { out[i] = 255 }
+        } else {
+            guard let dist2 = squaredDistanceTransform(mask: bytes, width: width, height: height,
+                                                       outsideIsSeed: true, isSeed: { $0 < 128 }) else { return out }
+            for i in 0..<bytes.count where dist2[i] > threshold2 { out[i] = 255 }
+        }
+        return out
+    }
+
+    /// Builds a ring mask of `widthPx` pixels straddling the boundary of an 8-bit selection mask in O(W × H) time.
+    static func borderMask(_ bytes: [UInt8], width: Int, height: Int, widthPx: Int) -> [UInt8] {
+        guard widthPx > 0, width >= 1, height >= 1, bytes.count == width * height else { return [UInt8](repeating: 0, count: bytes.count) }
+        let half = Float(widthPx) * 0.5
+        let half2 = half * half
+        let distToSelected = squaredDistanceTransform(mask: bytes, width: width, height: height,
+                                                      outsideIsSeed: false, isSeed: { $0 >= 128 })
+        let distToUnselected = squaredDistanceTransform(mask: bytes, width: width, height: height,
+                                                        outsideIsSeed: true, isSeed: { $0 < 128 })
+        var out = [UInt8](repeating: 0, count: bytes.count)
+        for i in 0..<bytes.count {
+            if bytes[i] >= 128 {
+                if let d2 = distToUnselected, d2[i] <= half2 { out[i] = 255 }
+            } else {
+                if let d2 = distToSelected, d2[i] <= half2 { out[i] = 255 }
+            }
+        }
+        return out
+    }
 }
 
 /// Interactive Quick Mask (`Q`) editing state: 255 = selected (clear), 0 = masked (50% ruby overlay).
@@ -391,6 +527,16 @@ extension EditorSession {
     /// Creates a ring selection `width` pixels wide straddling the current selection boundary.
     func borderSelection(by width: Int) {
         guard let document, let current = selection, canModifySelection, width > 0, width <= 200 else { return }
+        if MaskOutlineTracer.pathExceedsElementLimit(current.path) {
+            let w = document.width, h = document.height
+            guard let cov = try? current.coverage(width: w, height: h),
+                  let bytes = MaskOutlineTracer.grayscaleBytes(of: cov, width: w, height: h) else { return }
+            let ring = MaskOutlineTracer.borderMask(bytes, width: w, height: h, widthPx: width)
+            let traced = MaskOutlineTracer.trace(mask: ring, width: w, height: h, threshold: 128)
+            setSelection(DocumentSelection(path: traced, antialiased: current.antialiased, feather: current.feather),
+                         name: "Border Selection")
+            return
+        }
         let canvas = CGPath(rect: CGRect(origin: .zero, size: document.size), transform: nil)
         let ring = current.path.copy(strokingWithWidth: CGFloat(width), lineCap: .round, lineJoin: .round, miterLimit: 4)
             .intersection(canvas, using: .winding)
@@ -410,7 +556,7 @@ extension EditorSession {
         guard let smoothedImg = try? PixelAdjust.render(blurred, width: w, height: h, isMask: true),
               let bytes = MaskOutlineTracer.grayscaleBytes(of: smoothedImg, width: w, height: h) else { return }
         let traced = MaskOutlineTracer.trace(mask: bytes, width: w, height: h, threshold: 128)
-        setSelection(DocumentSelection(path: traced.withoutSlivers, antialiased: current.antialiased, feather: current.feather),
+        setSelection(DocumentSelection(path: traced, antialiased: current.antialiased, feather: current.feather),
                      name: "Smooth Selection")
     }
 

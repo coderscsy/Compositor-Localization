@@ -518,6 +518,15 @@ extension EditorSession {
 
     private func resizeSelection(by delta: CGFloat, name: String) {
         guard let document, let current = selection, canModifySelection, delta != 0, abs(delta) <= 500 else { return }
+        if MaskOutlineTracer.pathExceedsElementLimit(current.path) {
+            let w = document.width, h = document.height
+            guard let cov = try? current.coverage(width: w, height: h),
+                  let bytes = MaskOutlineTracer.grayscaleBytes(of: cov, width: w, height: h) else { return }
+            let resized = MaskOutlineTracer.resizeMask(bytes, width: w, height: h, delta: Int(delta.rounded()))
+            let traced = MaskOutlineTracer.trace(mask: resized, width: w, height: h, threshold: 128)
+            setSelection(DocumentSelection(path: traced, antialiased: current.antialiased, feather: current.feather), name: name)
+            return
+        }
         // A band `|delta|` wide on each side of the outline, added or removed. Its joins are mitered so corners stay
         // sharp: a round one's curve shrinks to nothing when contracted by the same amount, and path subtraction then
         // loses a corner of the outline. The limit bevels the spikes that very acute corners would grow.

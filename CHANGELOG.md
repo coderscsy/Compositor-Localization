@@ -10,7 +10,8 @@
   - **Softer Low-Hardness Brushes**: Integrated upstream's `tipDiameter` / `dabSpacing` airbrush falloff alongside `.abr` sampled tips and brush dynamics.
 - **Localization & Local Build Fixes**:
   - Integrated the **Interface Language** picker directly into **Settings → General**.
-  - Added 59 new localized strings across all 7 non-English languages (`de`, `es`, `fr`, `ja`, `ko`, `zh-Hans`, `zh-Hant`; 1,902 strings total).
+  - Added 61 new localized strings across all 7 non-English languages (`de`, `es`, `fr`, `ja`, `ko`, `zh-Hans`, `zh-Hant`; 1,904 strings total).
+  - Fixed a main-thread hang when repeatedly applying **Expand / Contract / Border** to complex pixel-traced selections (such as Magic Wand selections) by switching complex paths to an O(W × H) 2D Euclidean distance transform, and fixed per-button tooltips on the selection modify bar.
   - Disabled Hardened Runtime for local ad-hoc builds so Release builds launch directly alongside bundled `Sparkle.framework`.
 
 ### 简体中文
@@ -19,9 +20,10 @@
   - **链接视频图层与抽帧**：支持导入链接视频图层、时间轴拖动预览与播放、提取当前帧、HDR 播放色彩还原与重新链接。
   - **曲线、GIF 时间轴与浅色模式优化**：为曲线各通道着色并在 RGB 视图展示已修改通道及「全部重置」按钮；GIF 时间轴改用紧凑播放控制；优化浅色模式对比度、面板居中标题栏与分段选择器样式。
   - **低硬度软画笔柔化**：融合上游软画笔边缘过渡与本分支 `.abr` 画笔及笔刷动态功能。
-- **本地化跟进与构建修复**：
+- **本地化跟进与构建/交互修复**：
   - 将「界面语言」切换卡片直接整合进 **设置 → 通用** 页面。
-  - 为 `Localizable.xcstrings` 补齐 59 个新增词条的 7 种目标语言翻译（共 1,902 条）。
+  - 为 `Localizable.xcstrings` 补齐 61 个新增词条的 7 种目标语言翻译（共 1,904 条）。
+  - 修复魔棒等复杂选区连续使用 **扩展 / 收缩 / 边界** 时触发 CoreGraphics 矢量布尔运算导致主线程卡死的问题（复杂路径自动切换为 O(W × H) 2D 欧氏距离变换光栅形态学算法），并修复选区修改按钮各自的工具悬浮提示被外层提示覆盖的问题。
   - 为本地 ad-hoc 构建关闭 Hardened Runtime，修复 Release 构建因 `Sparkle.framework` 签名 Team ID 不同而无法直接启动的问题。
 
 ---
