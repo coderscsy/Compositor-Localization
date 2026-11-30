@@ -6,6 +6,11 @@ import Sparkle
 struct CompositorApp: App {
     @NSApplicationDelegateAdaptor(CompositorApplicationDelegate.self) private var applicationDelegate
     @AppStorage("navigator.visible") private var showsNavigator = false
+
+    init() {
+        // Show tool and button tooltips promptly (~0.35s) instead of waiting for macOS's ~1.5s default.
+        UserDefaults.standard.register(defaults: ["NSInitialToolTipDelay": 350])
+    }
     private var session: EditorSession { applicationDelegate.session }
     private func filterMenuItem(_ kind: FilterKind) -> some View {
         Button(L10n.text(kind.rawValue) + "…") { session.beginFilter(kind) }
