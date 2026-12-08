@@ -420,6 +420,53 @@
         }
       }
     },
+    "%@ aren’t supported and were left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ werden nicht unterstützt und wurden ausgelassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no son compatibles y se omitieron."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ ne sont pas pris en charge et ont été omis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@はサポートされていないため省略されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 지원되지 않아 제외되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持%@，已忽略。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援%@，已略過。"
+          }
+        }
+      }
+    },
     "%@ color": {
       "localizations": {
         "de": {
@@ -619,6 +666,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "%@ 是 macOS 保留的快捷鍵。"
+          }
+        }
+      }
+    },
+    "%@ isn’t supported and was left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ wird nicht unterstützt und wurde ausgelassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ no es compatible y se omitió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ n’est pas pris en charge et a été omis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@はサポートされていないため省略されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@은(는) 지원되지 않아 제외되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持%@，已忽略。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援%@，已略過。"
           }
         }
       }
@@ -1837,6 +1931,194 @@
         }
       }
     },
+    "A center stroke became an outside stroke half as wide.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine zentrierte Kontur wurde in eine halb so breite Außenkontur umgewandelt."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un trazo centrado se convirtió en un trazo exterior de la mitad de ancho."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un contour centré est devenu un contour extérieur deux fois moins large."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中央の境界線は、半分の幅の外側境界線に変換されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가운데 획이 절반 너비의 바깥쪽 획으로 변환되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居中描边已转换为一半宽度的外部描边。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置中筆畫已轉換為一半寬度的外部筆畫。"
+          }
+        }
+      }
+    },
+    "A gradient inner glow isn’t supported and was left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein inneres Verlaufsleuchten wird nicht unterstützt und wurde ausgelassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se admite el resplandor interior con degradado y se omitió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une lueur interne en dégradé n’est pas prise en charge et a été omise."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラデーションの光彩（内側）はサポートされていないため省略されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그라디언트 내부 광선은 지원되지 않아 제외되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持渐变内发光，已忽略。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援漸層內光暈，已略過。"
+          }
+        }
+      }
+    },
+    "A gradient or pattern stroke isn’t supported and was left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eine Verlaufs- oder Musterkontur wird nicht unterstützt und wurde ausgelassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se admiten los trazos de degradado o motivo y se omitió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un contour en dégradé ou en motif n’est pas pris en charge et a été omis."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラデーションまたはパターンの境界線はサポートされていないため省略されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그라디언트 또는 패턴 획은 지원되지 않아 제외되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持渐变或图案描边，已忽略。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援漸層或圖樣筆畫，已略過。"
+          }
+        }
+      }
+    },
+    "A gradient outer glow isn’t supported and was left out.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein äußeres Verlaufsleuchten wird nicht unterstützt und wurde ausgelassen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No se admite el resplandor exterior con degradado y se omitió."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une lueur externe en dégradé n’est pas prise en charge et a été omise."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "グラデーションの光彩（外側）はサポートされていないため省略されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그라디언트 외부 광선은 지원되지 않아 제외되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支持渐变外发光，已忽略。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "不支援漸層外光暈，已略過。"
+          }
+        }
+      }
+    },
     "A layer with no visible pixels, such as an adjustment layer, isn’t saved as a PNG.": {
       "extractionState": "manual",
       "localizations": {
@@ -2235,6 +2517,36 @@
     "Add %@": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ hinzufügen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Añadir %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を追加"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 추가"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -3556,10 +3868,40 @@
     },
     "Airbrush": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Airbrush"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Airbrush"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aerógrafo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aérographe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エアブラシ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에어브러시"
           }
         },
         "zh-Hans": {
@@ -4617,6 +4959,53 @@
         }
       }
     },
+    "An inner glow from the center now glows from the edge.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ein inneres Leuchten von der Mitte leuchtet nun vom Rand aus."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El resplandor interior desde el centro ahora resplandece desde el borde."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une lueur interne depuis le centre rayonne désormais depuis le bord."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "中央からの光彩（内側）はエッジからの光彩に変換されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "가운데에서 시작하는 내부 광선이 이제 가장자리에서 빛납니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "居中内发光已转换为边缘内发光。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "置中內光暈已轉換為邊緣內光暈。"
+          }
+        }
+      }
+    },
     "Analyze the active layer only, or every visible layer as shown": {
       "localizations": {
         "de": {
@@ -5542,6 +5931,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "長寬比"
+          }
+        }
+      }
+    },
+    "At 100%, WebP is lossless: every pixel is kept, as in a PNG.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bei 100 % ist WebP verlustfrei: Jeder Pixel bleibt erhalten, wie bei PNG."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Al 100 %, WebP es sin pérdida: se conserva cada píxel, como en un PNG."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À 100 %, WebP est sans perte : chaque pixel est conservé, comme dans un PNG."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100% では WebP はロスレスになり、PNG と同様にすべてのピクセルが保持されます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "100%에서는 WebP가 무손실로 저장되어 PNG처럼 모든 픽셀이 유지됩니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "设为 100% 时，WebP 为无损压缩：保留每个像素，与 PNG 相同。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "設為 100% 時，WebP 為無損壓縮：保留每個像素，與 PNG 相同。"
           }
         }
       }
@@ -16111,6 +16547,36 @@
     "Copy %@": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ kopieren"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copiar %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copier %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@をコピー"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 복사"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -24202,6 +24668,36 @@
     "Edit %@": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ bearbeiten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Editar %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を編集"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 편집"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -43084,6 +43580,53 @@
         }
       }
     },
+    "Lossless": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verlustfrei"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sin pérdida"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sans perte"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ロスレス"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "무손실"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "无损"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "無損"
+          }
+        }
+      }
+    },
     "Low": {
       "localizations": {
         "de": {
@@ -50153,6 +50696,194 @@
         }
       }
     },
+    "Only 8-bit and 16-bit Photoshop files can be imported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es können nur 8-Bit- und 16-Bit-Photoshop-Dateien importiert werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden importar archivos de Photoshop de 8 y 16 bits."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les fichiers Photoshop 8 bits et 16 bits peuvent être importés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 ビットおよび 16 ビットの Photoshop ファイルのみ読み込めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8비트 및 16비트 Photoshop 파일만 가져올 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅支持导入 8 位和 16 位 Photoshop 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅支援匯入 8 位元與 16 位元 Photoshop 檔案。"
+          }
+        }
+      }
+    },
+    "Only 8-bit and 16-bit Photoshop files can be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es können nur 8-Bit- und 16-Bit-Photoshop-Dateien geöffnet werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden abrir archivos de Photoshop de 8 y 16 bits."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les fichiers Photoshop 8 bits et 16 bits peuvent être ouverts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8 ビットおよび 16 ビットの Photoshop ファイルのみ開けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "8비트 및 16비트 Photoshop 파일만 열 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅支持打开 8 位和 16 位 Photoshop 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅支援開啟 8 位元與 16 位元 Photoshop 檔案。"
+          }
+        }
+      }
+    },
+    "Only RGB and CMYK Photoshop files can be imported.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es können nur RGB- und CMYK-Photoshop-Dateien importiert werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden importar archivos de Photoshop RGB y CMYK."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les fichiers Photoshop RVB et CMJN peuvent être importés."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB および CMYK の Photoshop ファイルのみ読み込めます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB 및 CMYK Photoshop 파일만 가져올 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅支持导入 RGB 和 CMYK 色彩模式的 Photoshop 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅支援匯入 RGB 與 CMYK 色彩模式的 Photoshop 檔案。"
+          }
+        }
+      }
+    },
+    "Only RGB and CMYK Photoshop files can be opened.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es können nur RGB- und CMYK-Photoshop-Dateien geöffnet werden."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se pueden abrir archivos de Photoshop RGB y CMYK."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seuls les fichiers Photoshop RVB et CMJN peuvent être ouverts."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB および CMYK の Photoshop ファイルのみ開けます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "RGB 및 CMYK Photoshop 파일만 열 수 있습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "仅支持打开 RGB 和 CMYK 色彩模式的 Photoshop 文件。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "僅支援開啟 RGB 與 CMYK 色彩模式的 Photoshop 檔案。"
+          }
+        }
+      }
+    },
     "Only print dimensions and resolution change. Pixels stay unchanged.": {
       "localizations": {
         "de": {
@@ -50195,6 +50926,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "僅調整列印尺寸和解析度，畫素數保持原樣。"
+          }
+        }
+      }
+    },
+    "Only the first %@ of %lld was kept.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Es wurde nur der erste Effekt (%@) von %lld übernommen."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Solo se conservó el primero (%@) de %lld."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seul le premier effet (%@) sur %lld a été conservé."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld 個の%1$@のうち最初の 1 つのみ保持されました。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%2$lld개의 %1$@ 중 첫 번째만 유지되었습니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有 %2$lld 个%1$@，仅保留了第一个。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "共有 %2$lld 個%1$@，僅保留了第一個。"
           }
         }
       }
@@ -51799,6 +52577,53 @@
         }
       }
     },
+    "Other formats: WebP for the web, HEIC, TIFF, PDF and GIF%@, Channel Pack for game textures, and PSD to keep the layers for Photoshop": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Weitere Formate: WebP fürs Web, HEIC, TIFF, PDF und GIF%@, Kanalpaket für Spieltexturen und PSD zum Erhalt der Ebenen für Photoshop"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Otros formatos: WebP para la web, HEIC, TIFF, PDF y GIF%@, Paquete de canales para texturas de videojuegos y PSD para conservar las capas para Photoshop"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Autres formats : WebP pour le web, HEIC, TIFF, PDF et GIF%@, Pack de canaux pour les textures de jeu et PSD pour conserver les calques pour Photoshop"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "その他の形式：Web 用の WebP、HEIC、TIFF、PDF、GIF%@、ゲーム用テクスチャのチャンネルパック、Photoshop 向けにレイヤーを保持する PSD"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "기타 형식: 웹용 WebP, HEIC, TIFF, PDF 및 GIF%@, 게임 텍스처용 채널 팩, Photoshop용 레이어를 유지하는 PSD"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他格式：适用于网页的 WebP、HEIC、TIFF、PDF 和 GIF%@、用于游戏贴图的通道打包，以及为 Photoshop 保留图层的 PSD"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "其他格式：適用於網頁的 WebP、HEIC、TIFF、PDF 與 GIF%@、用於遊戲貼圖的色版封裝，以及為 Photoshop 保留圖層的 PSD"
+          }
+        }
+      }
+    },
     "Outer Bevel": {
       "extractionState": "stale",
       "localizations": {
@@ -53000,10 +53825,40 @@
     },
     "Pen": {
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Stift"
+          }
+        },
         "en": {
           "stringUnit": {
             "state": "translated",
             "value": "Pen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Pluma"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Plume"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ペン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "펜"
           }
         },
         "zh-Hans": {
@@ -53131,6 +53986,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "壓感控制大小：力度越輕，筆畫越細"
+          }
+        }
+      }
+    },
+    "Pencil": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Bleistift"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lápiz"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Crayon"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鉛筆"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "연필"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "铅笔"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "鉛筆"
           }
         }
       }
@@ -57817,6 +58719,36 @@
     "Remove %@": {
       "extractionState": "manual",
       "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ entfernen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Eliminar %@"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %@"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@を削除"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ 제거"
+          }
+        },
         "zh-Hans": {
           "stringUnit": {
             "state": "translated",
@@ -60561,6 +61493,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "取樣方式"
+          }
+        }
+      }
+    },
+    "Satin": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Glanz"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satinado"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Satin"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "サテン"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "새틴"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光泽"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光澤"
           }
         }
       }
@@ -70267,6 +71246,53 @@
         }
       }
     },
+    "The Airbrush is soft, with Hardness to firm it up. The Pen lays smooth ink that tapers; the Pencil lays graphite that builds up on the paper’s grain": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Der Airbrush ist weich und lässt sich über die Härte fester einstellen. Der Stift zeichnet glatte Tinte mit verjüngten Enden; der Bleistift legt Graphit auf die Papierstruktur, der sich beim Übermalen aufbaut."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "El aerógrafo es suave y se endurece con Dureza. La pluma traza tinta suave que se afina en los extremos; el lápiz deposita grafito sobre la textura del papel que se acumula al repasar."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L’aérographe est doux, avec Dureté pour le raffermir. La plume trace une encre fluide qui s’affine aux extrémités ; le crayon dépose du graphite sur le grain du papier qui s’accumule au fil des passages."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "エアブラシは柔らかく、硬さでエッジを引き締められます。ペンは先端が細くなる滑らかなインクを描き、鉛筆は紙の質感に沿って重ね塗りできる黒鉛を描きます。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "에어브러시는 부드러우며 경도로 단단하게 조절할 수 있습니다. 펜은 끝이 가늘어지는 매끄러운 잉크를 그리고, 연필은 종이 질감 위에 덧칠할수록 쌓이는 흑연을 그립니다."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "喷枪笔触柔和，可通过硬度调硬；钢笔绘制两端收尖的顺滑墨线；铅笔在纸纹上铺陈石墨，反复涂抹可叠加加深。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "噴槍筆觸柔和，可透過硬度調硬；鋼筆繪製兩端收尖的順滑墨線；鉛筆在紙紋上鋪陳石墨，反覆塗抹可疊加加深。"
+          }
+        }
+      }
+    },
     "The Photoshop file could not be read. It may be damaged or incomplete.": {
       "extractionState": "manual",
       "localizations": {
@@ -76782,6 +77808,100 @@
         }
       }
     },
+    "WebP images can be up to 16,383 pixels on a side. Export a smaller size.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP-Bilder dürfen höchstens 16.383 Pixel pro Seite groß sein. Exportieren Sie eine kleinere Größe."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las imágenes WebP pueden tener hasta 16.383 píxeles por lado. Exporta un tamaño más pequeño."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les images WebP peuvent mesurer jusqu’à 16 383 pixels de côté. Exportez dans une taille plus petite."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 画像は 1 辺あたり最大 16,383 ピクセルです。より小さいサイズで書き出してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 이미지는 한 변당 최대 16,383픽셀까지 지원합니다. 더 작은 크기로 내보내세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 图像单边最大为 16,383 像素，请导出更小的尺寸。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 影像單邊最大為 16,383 像素，請匯出較小的尺寸。"
+          }
+        }
+      }
+    },
+    "WebP images can be up to 16,383 pixels on a side. Make it smaller in Size above, or export as PNG.": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP-Bilder dürfen höchstens 16.383 Pixel pro Seite groß sein. Verkleinern Sie das Bild oben unter „Größe“ oder exportieren Sie als PNG."
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Las imágenes WebP pueden tener hasta 16.383 píxeles por lado. Reduce el tamaño arriba o exporta como PNG."
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les images WebP peuvent mesurer jusqu’à 16 383 pixels de côté. Réduisez la taille ci-dessus ou exportez en PNG."
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 画像は 1 辺あたり最大 16,383 ピクセルです。上の「サイズ」で小さくするか、PNG として書き出してください。"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 이미지는 한 변당 최대 16,383픽셀까지 지원합니다. 위의 크기에서 줄이거나 PNG로 내보내세요."
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 图像单边最大为 16,383 像素。请在上方“大小”中缩小尺寸，或导出为 PNG。"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "WebP 影像單邊最大為 16,383 像素。請在上方「大小」中縮小尺寸，或匯出為 PNG。"
+          }
+        }
+      }
+    },
     "What fills the %@ channel: a layer or group read as grayscale, or solid black or white": {
       "localizations": {
         "de": {
@@ -78659,6 +79779,100 @@
         }
       }
     },
+    "color overlay": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Farbüberlagerung"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "superposición de colores"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "incrustation couleur"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "カラーオーバーレイ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "색상 오버레이"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "颜色叠加"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "顏色覆蓋"
+          }
+        }
+      }
+    },
+    "drop shadow": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schlagschatten"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sombra paralela"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ombre portée"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ドロップシャドウ"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "그림자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "投影"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "陰影"
+          }
+        }
+      }
+    },
     "green": {
       "extractionState": "manual",
       "localizations": {
@@ -78702,6 +79916,147 @@
           "stringUnit": {
             "state": "translated",
             "value": "綠色"
+          }
+        }
+      }
+    },
+    "inner glow": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schein nach innen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "resplandor interior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lueur interne"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光彩（内側）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내부 광선"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内发光"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "內光暈"
+          }
+        }
+      }
+    },
+    "inner shadow": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schatten nach innen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "sombra interior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ombre interne"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "シャドウ（内側）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "내부 그림자"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "内阴影"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "內陰影"
+          }
+        }
+      }
+    },
+    "outer glow": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Schein nach außen"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "resplandor exterior"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "lueur externe"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "光彩（外側）"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "외부 광선"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外发光"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "外光暈"
           }
         }
       }
@@ -78936,6 +80291,53 @@
           "stringUnit": {
             "state": "translated",
             "value": "正方形"
+          }
+        }
+      }
+    },
+    "stroke": {
+      "extractionState": "manual",
+      "localizations": {
+        "de": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Kontur"
+          }
+        },
+        "es": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "trazo"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "contour"
+          }
+        },
+        "ja": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "境界線"
+          }
+        },
+        "ko": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "획"
+          }
+        },
+        "zh-Hans": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "描边"
+          }
+        },
+        "zh-Hant": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "筆畫"
           }
         }
       }

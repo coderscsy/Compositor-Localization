@@ -17,6 +17,7 @@ struct EffectsSheet: View {
             case .outerGlow: outerGlow
             case .innerGlow: innerGlow
             case .bevelEmboss: bevelEmboss
+            case .fill: fill
             }
             Divider()
             HStack {
@@ -375,6 +376,15 @@ struct EffectsSheet: View {
         }
     }
 
+    @ViewBuilder private var fill: some View {
+        Text("Fill").font(.headline)
+        if let effect = session.editingEffects.fill {
+            slider("Opacity", value: Binding(get: { CGFloat(effect.opacity * 100) }, set: { value in
+                session.changeEffects { $0.fill?.opacity = Double(value) / 100 }
+            }), range: 0...100, unit: "%")
+        }
+    }
+
     private func blendPicker(_ title: String, selection: Binding<EffectBlendMode>) -> some View {
         HStack(spacing: 10) {
             Text(L10n.text(title)).frame(width: 64, alignment: .leading)
@@ -398,7 +408,6 @@ struct EffectsSheet: View {
         .labelsHidden()
         .frame(width: 28)
     }
-
     /// The effect's color, opened in the app's own picker.
     private func swatch(_ kind: LayerEffectKind) -> some View {
         let color = session.editingEffects.color(kind)

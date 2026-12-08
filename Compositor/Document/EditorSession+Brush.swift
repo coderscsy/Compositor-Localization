@@ -103,7 +103,9 @@ extension EditorSession {
         finishOpacityEdit()
         do {
             var settings = brushSettings
-            settings.usesAirbrushFalloff = tool == .brush
+            settings.kind = tool == .brush ? brushKind : .airbrush
+            settings.fromPen = pressure != nil
+            settings.usesAirbrushFalloff = tool == .brush && settings.kind == .airbrush
             settings.healing = tool == .spotHealing
             settings.erasing = tool == .brush && brushMode == .erase && !isMaskSelected
             settings.healingMode = spotHealingMode
@@ -128,6 +130,13 @@ extension EditorSession {
             }
             // A pencil is always hard.
             if !settings.antialiased { settings.hardness = 1 }
+            // The Pen and Pencil are what they are: their edges, and what a pen's pressure does, are their own.
+            if settings.kind != .airbrush {
+                settings.hardness = 1
+                settings.antialiased = true
+                settings.pressureSize = false
+                settings.pressureOpacity = false
+            }
             if isMaskSelected { settings.red = maskPaintWhite ? 1 : 0; settings.green = settings.red; settings.blue = settings.red }
             let toneExposure = settings.opacity
             if tool == .tone {

@@ -1,6 +1,6 @@
 # Compositor Localization
 
-**[Download for macOS v1.8.2 · 下载 DMG](https://github.com/coderscsy/Compositor-Localization/releases/download/v1.8.2/Compositor-Localization-1.8.2-macos-arm64.dmg)** · [Releases](https://github.com/coderscsy/Compositor-Localization/releases) · [Changelog](CHANGELOG.md)
+**[Download for macOS v1.9.2 · 下载 DMG](https://github.com/coderscsy/Compositor-Localization/releases/download/v1.9.2/Compositor-Localization-1.9.2-macos-arm64.dmg)** · [Releases](https://github.com/coderscsy/Compositor-Localization/releases) · [Changelog](CHANGELOG.md)
 
 **English** · [简体中文](docs/readme/README.zh-Hans.md) · [繁體中文](docs/readme/README.zh-Hant.md) · [日本語](docs/readme/README.ja.md) · [한국어](docs/readme/README.ko.md) · [Français](docs/readme/README.fr.md) · [Deutsch](docs/readme/README.de.md) · [Español](docs/readme/README.es.md)
 
@@ -8,7 +8,7 @@ Compositor Localization is an unofficial multilingual fork of [Robbie Tilton’s
 
 ## Download for macOS
 
-The public preview requires **Apple silicon and macOS 26 or later**. The release also includes `SHA256SUMS.txt` to verify the download. Open the disk image and copy the app to Applications. [GitHub v1.8.2 release](https://github.com/coderscsy/Compositor-Localization/releases/tag/v1.8.2)
+The public preview requires **Apple silicon and macOS 26 or later**. The release also includes `SHA256SUMS.txt` to verify the download. Open the disk image and copy the app to Applications. [GitHub v1.9.2 release](https://github.com/coderscsy/Compositor-Localization/releases/tag/v1.9.2)
 
 The app uses ad hoc signing and has not been notarized by Apple. Gatekeeper may block it the first time you open it. You can also build the app from source. [Apple’s guide to opening Mac apps](https://support.apple.com/en-us/102445)
 
@@ -63,7 +63,7 @@ Interface translations live in [Localizable.xcstrings](Compositor/Resources/Loca
 - Layer masks and **non-destructive Vector Masks**: paint, fill, invert, blur, feather, clip with Bézier paths, or link/unlink masks to transform independently
 - Clipping masks and folder masks
 - Adjustment layers: Hue/Saturation, Levels, Curves, Exposure, Gradient Map, Grain, Black & White, Color Balance, Invert, **Brightness/Contrast, Vibrance, Selective Color, Color Lookup (`.cube` 3D LUTs), Threshold, Posterize**, and **Live Gradient Fill** layers; plus filter layers including **High Pass**, Gaussian Blur, Motion Blur, Progressive Blur, Sharpen, Reduce Noise, Noise, Vignette, Bloom / Glow, RGB Split, Lens Effects, and Tonal Contrast
-- Complete **Layer Styles**: Stroke (Outside / Center / Inside), Drop Shadow, Inner Shadow, Outer Glow, Inner Glow, Color Overlay, **Bevel & Emboss**, **Gradient Overlay**, and **Pattern Overlay**, with per-effect blend modes and spread/choke controls
+- Complete **Layer Styles**: Stroke (Outside / Center / Inside), Drop Shadow, Inner Shadow, Outer Glow, Inner Glow, Color Overlay, **Fill** (fades the layer's pixels while keeping its effects), **Bevel & Emboss**, **Gradient Overlay**, and **Pattern Overlay**, with per-effect blend modes and spread/choke controls
 - Merge Down, Merge Layers and Merge Group (⌘E)
 - Duplicate, rename inline, reorder and nest by drag and drop; Option-drag to duplicate; a right-click menu in the Layers panel
 - Copy and paste whole layers and folders (⌘C/⌘V with no selection), within a project or between projects, or drag them between projects
@@ -85,7 +85,7 @@ Interface translations live in [Localizable.xcstrings](Compositor/Resources/Loca
 - Add to and subtract from selections, move the outline, load a layer's pixels or mask as a selection
 
 ### Painting, Retouching, Vectors & Typography
-- **Brush engine & Photoshop `.abr` import**: import `.abr` brush packs (v1/v2/v6/v10 sampled bitmap tips) into a persistent local Brush Library, create/save custom presets, and paint with Flow, Airbrush, 12 brush blend modes (including Behind & Clear), Spacing, Angle, Roundness, Scatter, Size/Angle/Opacity Jitter, Smoothing, Anti-alias toggle, and tablet pen pressure
+- **Brush engine & Photoshop `.abr` import**: three built-in brush kinds (**Airbrush**, tapering **Pen**, and grain-building **Pencil**) plus `.abr` brush pack import (v1/v2/v6/v10 sampled bitmap tips) into a persistent local Brush Library, custom presets, Flow, Airbrush, 12 brush blend modes (including Behind & Clear), Spacing, Angle, Roundness, Scatter, Size/Angle/Opacity Jitter, Smoothing, Anti-alias toggle, and tablet pen pressure
 - **Paint Bucket** flood fill (tolerance, contiguous, sample all layers, blend modes) grouped with the **Gradient tool** (multi-stop editor, Linear/Radial/Angle/Reflected/Diamond, and Live Gradient Fill layers)
 - **Dodge, Burn & Sponge (`O`)** and **Sharpen Brush (`R`)**, alongside Blur, Smudge, **multi-brush Liquify** (Forward/Bloat/Pucker/Twirl/Push/Reconstruct + Freeze Mask), **Manual-sample Healing Brush** (Poisson seamless blending), Spot Healing Brush, and Clone Stamp
 - **Pen tool (`P`) & Bézier Paths**: anchor/handle editing, Direct Selection, Convert Point, **Paths panel**, Path ↔ Selection conversion, Fill/Stroke Path, and **Shape/Path Boolean operations** (Unite, Subtract, Intersect, Exclude)
@@ -101,8 +101,8 @@ Interface translations live in [Localizable.xcstrings](Compositor/Resources/Loca
 
 ### Canvas and files
 - Multiple projects in tabs, Search Commands (⌘F), Toggle Fullscreen (F), Rulers (⌘R), Guides, Layout Grid, Snap To, Canvas Size, Image Size, and Trim
-- Import JPEG, PNG, HEIC, TIFF, WebP, SVG, PDF, animated GIF, camera RAW, and Photoshop PSD/PSB (including artboards, folders, masks, blend modes, Blend If, 9 native adjustment layer types, shapes, and text)
-- Export PNG (⇧⌘E) and Export As (⇧⌥⌘S, or ⇧⌥⌘W) for **PNG, JPEG, lossless WebP, HEIC, TIFF, PDF, animated GIF, EXR, Channel Pack, and high-fidelity PSD** (preserving layers, folders, masks, 9 native adjustment layer types, Blend If, Fill Opacity, and `lrFX` layer effects); Copy Merged
+- Import JPEG, PNG, HEIC, TIFF, WebP, SVG, PDF, animated GIF, camera RAW, and Photoshop PSD/PSB (8-bit and 16-bit RGB/CMYK, artboards, folders, masks, blend modes, Blend If, layer effects including stroke/shadows/glows/color overlay/Fill, 9 native adjustment layer types, shapes, and text)
+- Export PNG (⇧⌘E) and Export As (⇧⌥⌘S, or ⇧⌥⌘W) for **PNG, JPEG, WebP (lossy, or lossless at 100% quality), HEIC, TIFF, PDF, animated GIF, EXR, Channel Pack, and high-fidelity PSD** (preserving layers, folders, masks, 9 native adjustment layer types, Blend If, Fill Opacity, and `lrFX` layer effects); Copy Merged
 - Photoshop-style keyboard shortcuts throughout, remappable in Edit > Keyboard Shortcuts, and scrubbable numeric labels
 
 ### Works with AI agents

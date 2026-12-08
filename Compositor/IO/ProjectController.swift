@@ -464,12 +464,19 @@ final class ProjectController {
         return await confirmReplacement()
     }
 
+    /// What the close prompt calls the document: the saved project, or before that the name its tab shows (the image
+    /// it was opened from, an artboard's, or Untitled), so it never asks about an Untitled the tab doesn't show.
+    var savePromptName: String {
+        session.projectURL?.lastPathComponent
+            ?? workspace?.tabs.first { $0.controller === self }?.defaultName ?? "Untitled"
+    }
+
     private func confirmReplacement() async -> Bool {
         // A save still writing finishes before the project can be closed or replaced, so its file is never cut short.
         await finishWriting()
         guard session.isModified, session.document != nil else { return true }
         let alert = NSAlert()
-        alert.messageText = L10n.format("Save changes to %@?", session.projectURL?.lastPathComponent ?? L10n.text("Untitled"))
+        alert.messageText = L10n.format("Save changes to %@?", savePromptName)
         alert.informativeText = L10n.text("Your changes will be lost if you don’t save them.")
         alert.addButton(withTitle: L10n.text("Save"))
         alert.addButton(withTitle: L10n.text("Cancel"))

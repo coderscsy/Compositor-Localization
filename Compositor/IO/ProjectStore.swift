@@ -362,6 +362,9 @@ actor ProjectStore {
             if layer.shape?.smoothing == true {
                 guard manifest.version >= 14 else { throw ProjectError.invalid }
             }
+            if layer.effects?.fill != nil {
+                guard manifest.version >= 24 else { throw ProjectError.invalid }
+            }
             if let gif = layer.gif {
                 let identityLimit = manifest.version >= 17 ? GIFTimelineLimits.frameIdentityLimit : GIFTimelineLimits.maxFrames
                 guard manifest.version >= 17, layer.imageFile != nil, layer.isGroup != true,

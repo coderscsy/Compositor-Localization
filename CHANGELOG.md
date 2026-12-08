@@ -1,5 +1,29 @@
 # Changelog · 更新日志
 
+## v1.9.2 (Build 88) — Upstream 1.8.2–1.9.2 Sync (Brushes, Fill Effect, WebP Quality, 16-bit & FX PSD) & Localization
+
+### English
+- **Upstream Sync (`robbietilton/Compositor` 1.8.2 → 1.9.2)**:
+  - **Three Brush Kinds**: Added **Airbrush**, tapering **Pen**, and paper-grain **Pencil** brushes alongside the existing `.abr` brush library and brush dynamics; refined smooth pen tapering and faster Smudge / Liquify stroke commit.
+  - **Fill Layer Effect & Single-Step Effect Undo**: Added the **Fill** layer effect (fades layer pixels while preserving effects, combining cleanly with per-layer Fill Opacity), live effect updates while dragging sliders or previewing filters, and single-step undo per effects sheet session.
+  - **Lossy & Lossless WebP Export**: Bundled `libwebp` so **Export As → WebP** supports adjustable quality (100% lossless) alongside HEIC, PNG, JPEG, TIFF, PDF, GIF, EXR, Channel Pack, and PSD.
+  - **16-bit PSD & Layer Effects Import**: Added 16-bit PSD/PSB import, Photoshop layer effects (`lfx2`/`lmfx`) + Fill import with conversion notes, PSD text improvements, and memory-efficient PSD export.
+  - **UI & Workflow Refinements**: Fixed `Hide Others` (`⌥⌘H`) vs. assignable `Hide Compositor` shortcuts, filtered empty shortcut groups during search, kept the tab's displayed name in unsaved close prompts, widened the Transform Scale field, and improved MCP adjustment/mask/canvas automation.
+- **Localization**:
+  - Localized all new 1.8.2–1.9.2 UI strings, tooltips, PSD effect import notes, WebP/PSD error messages, and Undo action names across all 7 non-English languages (`de`, `es`, `fr`, `ja`, `ko`, `zh-Hans`, `zh-Hant`).
+
+### 简体中文
+- **同步上游更新（`robbietilton/Compositor` 1.8.2 → 1.9.2）**：
+  - **三种原生画笔类型**：新增 **喷枪（Airbrush）**、收尖 **钢笔（Pen）** 与纸纹叠加 **铅笔（Pencil）**，并与本分支 `.abr` 画笔库及笔刷动态无缝兼容；大幅提升涂抹（Smudge）与液化（Liquify）松手提交速度。
+  - **填充图层效果与单步撤销**：新增 **填充（Fill）** 图层效果（淡化图层像素同时完整保留描边、阴影、发光与叠加效果，并与图层填充不透明度自然叠加）；支持拖动滑块与滤镜预览时实时跟随渲染效果，且每次效果弹窗编辑合并为单步撤销。
+  - **WebP 质量调节与无损导出**：内置 `libwebp`，**导出为 → WebP** 支持质量滑块调节（100% 时为无损压缩），同时保留 HEIC 等本分支导出格式。
+  - **16 位 PSD 与 Photoshop 图层效果导入**：支持导入 16 位 PSD/PSB 与 Photoshop 图层样式（`lfx2`/`lmfx`）及填充，提供完整转换说明，并优化 PSD 文字导入与导出内存占用。
+  - **交互与自动化优化**：区分「隐藏其他（⌥⌘H）」与可自定义快捷键的「隐藏 Compositor」，搜索快捷键时自动隐藏空分组，未保存关闭提示沿用标签页名称，加宽变换缩放输入框，并增强 MCP 自动化调整/选区/蒙版能力。
+- **本地化跟进**：
+  - 为 `Localizable.xcstrings` 完整补齐 1.8.2–1.9.2 新增的全部 7 种目标语言翻译，涵盖画笔类型提示、WebP 无损说明与报错、PSD 16 位/样式导入提示及效果撤销名称。
+
+---
+
 ## v1.8.2 (Build 84) — Upstream 1.7.2–1.8.1 Sync, MCP Control, Linked Movie Layers & Localization
 
 ### English

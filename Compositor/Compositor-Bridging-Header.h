@@ -12,3 +12,4 @@
 #import "Rendering/RetouchFilters.h"
 #import "Rendering/BlendPixels.h"
 #import "Rendering/LayerStylePixels.h"
+#import "ThirdParty/libwebp/src/webp/encode.h"
